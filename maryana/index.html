@@ -168,6 +168,21 @@ textarea.input.story { min-height: 220px; line-height: 1.25; }
 .cookie { display: grid; place-items: center; padding: 10px; }
 .cookie button { border: 0; background: none; cursor: pointer; font-size: 84px; line-height: 1; transition: transform .2s; }
 .cookie button:hover { transform: rotate(-8deg) scale(1.05); }
+.tale { font-size: 22px; line-height: 1.3; }
+.prop-line { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; min-height: 34px; font: 800 22px/1.3 var(--f-display); color: var(--cran-deep); text-align: center; }
+.prop-line span.wait { color: rgba(34,22,15,.18); }
+.prop-card { background: linear-gradient(160deg, #0b1730, #1d2f55); color: #f4f8fc; border-radius: 22px; padding: 26px 20px; display: flex; flex-direction: column; gap: 16px; align-items: center; text-align: center; box-shadow: 0 0 0 2px var(--gold), 0 12px 40px rgba(243,201,111,.35); animation: propIn .9s ease-out both; }
+.prop-card .lead { font-family: var(--f-hand); font-size: 24px; line-height: 1.2; margin: 0; color: #dce8f6; }
+.prop-card .ask { font-family: var(--f-hand); font-weight: 700; font-size: 40px; line-height: 1.05; margin: 0; color: var(--gold); text-wrap: balance; }
+.prop-card .heart { width: 54px; height: 54px; animation: beat 1.4s ease-in-out infinite; }
+.prop-card .chips { justify-content: center; }
+.prop-card .chip { background: rgba(255,255,255,.08); color: #f4f8fc; border-color: rgba(255,255,255,.35); }
+.prop-card .chip.sel { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+.prop-card .chip.yes { background: var(--gold); color: var(--ink); border-color: var(--gold); font-size: 17px; padding: 12px 22px; }
+.prop-card .chip.yes.sel { box-shadow: 0 0 0 3px #fff; }
+@keyframes propIn { from { opacity: 0; transform: scale(.92); } }
+@keyframes beat { 50% { transform: scale(1.14); } }
+@media (prefers-reduced-motion: reduce) { .prop-card, .prop-card .heart { animation: none; } }
 .fortune { text-align: center; font-family: var(--f-hand); font-size: 28px; line-height: 1.2; margin: 0; }
 .sky { position: relative; height: 220px; border-radius: 18px; overflow: hidden; background: radial-gradient(120% 100% at 50% 100%, #2a4a7a, #0b1730); cursor: pointer; }
 .sky .bigstar { position: absolute; left: 50%; top: 40%; width: 64px; height: 64px; transform: translate(-50%, -50%); animation: tw 2s ease-in-out infinite; }
@@ -243,7 +258,7 @@ const MON = "грудня";
    type: note | choice | task | game | scratch | fortune | letter | wish | final
    notify: що прилетить тобі в Telegram ({v} — її вибір/відповідь) */
 const DAYS = [
-  /* 1 вт */ { type: "note", title: "Доброго ранку, Мар'яно", text: "Я довго думав, як зробити цей грудень для тебе трохи теплішим. І вирішив: хай кожен ранок до Різдва починається з маленького сюрпризу від мене.\n\nТут 25 віконець. Щодня о восьмій ранку відкривається нове. У деяких будуть мої слова, у деяких ігри, а в деяких я питатиму про тебе, бо дуже хочу знати тебе краще. А кілька віконець з подарунками, які я привезу особисто.\n\nСьогодні просто знай: з самого ранку про тебе думає одна людина. Це я.\n\nГарного першого дня зими 🤍", heart: true },
+  /* 1 вт */ { type: "note", title: "Доброго ранку, Мар'яно", text: "Я довго думав, як зробити цей грудень для тебе трохи теплішим. І вирішив: хай кожен ранок до Різдва починається з маленького сюрпризу від мене.\n\nТут 25 віконець. Щодня о восьмій ранку відкривається нове. У деяких будуть мої слова, у деяких ігри, а в деяких я питатиму про тебе, бо дуже хочу знати тебе краще. А кілька віконець з подарунками, які я вручу особисто.\n\nСьогодні просто знай: з самого ранку про тебе думає одна людина. Це я.\n\nГарного першого дня зими 🤍", heart: true },
   /* 2 ср */ { type: "game", game: "catch", title: "Сніг для тебе", intro: "За вікном снігу може й не бути, тому я зробив його тут. Злови 20 сніжинок за 30 секунд.", goal: 20, win: "Спритна! Одна з тих сніжинок була від мене. Та, що найтепліша.", lose: "Майже! Спробуй ще раз, для тебе снігу не шкода.", notify: "❄️ Мар'яна зловила {v} сніжинок (віконце 2)" },
   /* 3 чт */ { type: "choice", special: true, title: "Миколай уже питає", text: "У неділю День святого Миколая, і він написав мені, що ти цього року була дуже чемна. Попросив дізнатися заздалегідь, яку шоколадку тобі принести.\n\nМиколай передасть її особисто, коли ми побачимося у вихідні. Між нами: він дуже схожий на мене.", fields: [
       { id: "choc", label: "Шоколадка", options: ["Milka з цілим горіхом", "Ritter Sport", "Шоколад ручної роботи зі Львівської майстерні", "Kinder", "Чорний гіркий", "Здивуй мене"] }
@@ -256,19 +271,15 @@ const DAYS = [
   /* 8 вт */ { type: "story", title: "Твій ідеальний зимовий день", text: "Опиши свій ідеальний зимовий день від ранку до вечора. Де ти прокидаєшся, що п'єш, куди йдеш, з ким, чим закінчується вечір.\n\nКажу одразу: питаю не просто так. Хочу колись зробити тобі такий день.", placeholder: "Я прокидаюся…", notify: "📖 Ідеальний зимовий день Мар'яни (віконце 8):\n\n{v}" },
   /* 9 ср */ { type: "note", title: "Що я в тобі помітив", text: "Кілька речей, які я помітив за той час, що ми разом.\n\nЗ тобою дуже легко говорити. Ніби ми знайомі набагато довше.\n\nУ тебе неймовірна усмішка, особливо коли ти намагаєшся не сміятися.\n\nТи уважна до дрібниць. Я це бачу і ціную.\n\nІ після кожної нашої зустрічі мій день стає кращим, ніж був. Я вже звик чекати наступної.", heart: true },
   /* 10 чт */ { type: "game", game: "memory", title: "Зимові пари", intro: "Відкривай по дві картки і знаходь однакові. Поспішати нікуди.", win: "Всі пари знайдено! У тебе чудова пам'ять. Сподіваюся, наші зустрічі ти теж запам'ятовуєш.", notify: "🧠 Мар'яна знайшла всі пари за {v} ходів (віконце 10)" },
-  /* 11 пт */ { type: "game", game: "anagram", title: "Зимові слова", intro: "Літери переплуталися. Натискай їх по порядку, щоб скласти слово.", words: ["ЯЛИНКА", "ПРЯНИК", "КОЛЯДА", "СНІЖИНКА"], win: "Усі слова на місці. Розумниця!", notify: "🔤 Мар'яна склала всі зимові слова (віконце 11)" },
+  /* 11 пт */ { type: "proposal", special: true, title: "Казка про Хранителя тепла", text: "Жив собі в одному старому місті Хранитель тепла.\n\nЩодня він дбав, щоб у чужих домах було тепло: щоб текла гаряча вода, гріли батареї і ніхто не мерз узимку. Про тепло він знав майже все. Крім одного: як це буває, коли гріє не батарея, а людина поруч.\n\nЯкось восени він зустрів дівчину. Як її звали, ти вже здогадалася.\n\nСпершу він помітив, яка вона неймовірно симпатична. Ловив себе на тому, що дивиться на неї довше, ніж годиться, і зовсім не хоче відводити погляд. Її усмішка, її очі, те, як вона сміється, коли намагається бути серйозною.\n\nАле найбільше його здивувало інше. З нею можна було говорити. По-справжньому: чесно, спокійно, по-дорослому. Без ігор, без натяків, без образ на рівному місці. Сказати, що думаєш, і бути почутим. Почути, що думає вона, і зрозуміти.\n\nХранитель бачив багато людей і знав: це рідкісний скарб. Рідший, ніж сніг у Львові на Різдво. Він цінував це в ній з першої розмови. І цінує щодня.\n\nВони гуляли, грали, говорили до пізнього вечора, і з кожною зустріччю йому ставало тепліше. А одного разу вони дійшли до розмови, яку обоє запам'ятали: він так і не поставив їй одного важливого питання. Того самого, головного.\n\nХранитель усміхнувся і подумав: таке питання не ставлять між справами. На нього заслуговує окрема казка.\n\nТому він і написав цю.\n\nАле от біда: останні слова казки зимовий вітер розсипав на літери. Без них вона не закінчиться.", task: "Збери розсипані слова, і казка закінчиться. Натискай літери по порядку.", words: ["БУДЕШ", "МОЄЮ", "ДІВЧИНОЮ"], lead: "Я вже казав тобі це вживу, тож дозволю собі зробити це й тут.", ask: "Мар'яно, будеш моєю дівчиною?", answers: [{ v: "Так 🤍", done: "Тепер у цієї казки найкращий кінець. І це тільки початок 🤍", tg: "💍 ВІКОНЦЕ 11\n\nНа питання «Будеш моєю дівчиною?» Мар'яна відповіла: ТАК 🤍🎉" }, { v: "Ні, не хочу", done: "Дякую, що чесно. Саме за це я тебе й ціную.", tg: "💔 ВІКОНЦЕ 11\n\nНа питання «Будеш моєю дівчиною?» Мар'яна відповіла: «Ні, не хочу»." }, { v: "Скажи мені це, будь ласка, особисто", done: "Домовились. Спитаю, дивлячись тобі в очі.", tg: "🗣 ВІКОНЦЕ 11\n\nНа питання «Будеш моєю дівчиною?» Мар'яна відповіла: «Скажи мені це, будь ласка, особисто».\nГотуй момент при зустрічі 😉" }] },
   /* 12 сб */ { type: "story", title: "Що робить тебе щасливою", text: "Розкажи про речі, які завжди піднімають тобі настрій. Великі і зовсім дрібні: запах, пісня, місце, людина, смаколик.\n\nІ про одну, яка його псує. Щоб я знав, чого уникати 😄", placeholder: "Мені завжди стає краще, коли…", notify: "📖 Що робить Мар'яну щасливою (віконце 12):\n\n{v}" },
   /* 13 нд */ { type: "task", title: "Вечір турботи про себе", text: "Сьогодні неділя. Прошу тебе про одне: влаштуй собі вечір турботи. Маска, улюблений серіал, ковдра, щось смачне. Жодних справ і жодного почуття провини.\n\nТи заслуговуєш, щоб про тебе дбали. Сьогодні почни сама, а далі я допоможу.", button: "Влаштувала 🛁", done: "Пишаюся тобою. Так і треба.", notify: "🛁 Мар'яна влаштувала собі вечір турботи (віконце 13)" },
   /* 14 пн */ { type: "choice", title: "Наше наступне побачення", text: "Цього разу обираєш ти. Куди підемо?", fields: [{ id: "place", label: "Куди", options: ["Різдвяний ярмарок біля Оперного", "Каток", "Кав'ярня з настілками", "VR Dragon, реванш", "Прогулянка вечірнім Львовом", "Вирішуй ти"] }], button: "Обрати", done: "Домовились. Решту я організую.", notify: "📍 Наступне побачення: {place}" },
-  /* 15 вт */ { type: "choice", special: true, title: "Кава з доставкою", text: "Одного дня посеред роботи я все кину, сяду в машину і привезу тобі каву. Просто тому, що хочу тебе побачити хоча б на п'ять хвилин.\n\nСкажи яку, коли і куди.", fields: [
+  /* 15 вт */ { type: "choice", title: "Кава від мене", text: "Наступного разу, коли ми побачимося, перша кава з мене. І я хочу принести саме таку, яку ти любиш, без жодних уточнень.\n\nРозкажи мені свою ідеальну каву.", fields: [
       { id: "drink", label: "Напій", options: ["Лате", "Капучино", "Раф", "Флет вайт", "Американо", "Какао", "Матча"] },
       { id: "milk", label: "Молоко", options: ["Звичайне", "Рослинне", "Без молока"] },
-      { id: "syrup", label: "Сироп", options: ["Без сиропу", "Карамель", "Ваніль", "Лісовий горіх", "Солона карамель"] },
-      { id: "day", label: "День", options: ["ср 16 грудня", "чт 17 грудня", "пт 18 грудня", "пн 21 грудня", "вт 22 грудня"] },
-      { id: "time", label: "Час", options: ["10:00–12:00", "12:00–14:00", "14:00–16:00", "16:00–18:00"] },
-      { id: "where", label: "Куди привезти", input: "Адреса або «на роботу»" }
-    ], button: "Чекаю каву", done: "Прийнято! Вже знаю, коли сідати в машину.", notify: "☕ КАВА З ДОСТАВКОЮ\nНапій: {drink}\nМолоко: {milk}\nСироп: {syrup}\nКоли: {day}, {time}\nКуди: {where}",
-    delivery: { what: "☕ Кава: {drink}, молоко {milk}, {syrup}", time: "{time}", where: "{where}" } },
+      { id: "syrup", label: "Сироп", options: ["Без сиропу", "Карамель", "Ваніль", "Лісовий горіх", "Солона карамель"] }
+    ], button: "Ось моя кава", done: "Запам'ятав. Наступна зустріч починається з твоєї кави.", notify: "☕ КАВА ДЛЯ МАР'ЯНИ (принести на наступну зустріч)\nНапій: {drink}\nМолоко: {milk}\nСироп: {syrup}" },
   /* 16 ср */ { type: "story", title: "Твій найтепліший зимовий спогад", text: "Розкажи свій найтепліший спогад, пов'язаний із зимою чи Різдвом. Де це було, хто був поруч, що ти тоді відчувала.\n\nДуже хочу, щоб цієї зими в тебе з'явився ще один такий спогад. І щоб я був у ньому.", placeholder: "Пам'ятаю, як…", notify: "📖 Найтепліший зимовий спогад Мар'яни (віконце 16):\n\n{v}" },
   /* 17 чт */ { type: "scratch", title: "Купон", text: "Зітри іній і забери свій купон.", prize: "Купон на одне бажання", prizeSub: "Будь-яке (в межах розумного 😄). Пред'яви мені. Діє всю зиму.", notify: "🎟 Мар'яна відкрила купон на одне бажання (віконце 17)" },
   /* 18 пт */ { type: "choice", title: "Різдвяна підказка", text: "Я вже дещо готую тобі на Різдво. Не скажу що, але підкажи настрій.", fields: [{ id: "mood", label: "Хочеться чогось", options: ["Затишного", "Смачного", "Враження разом", "Корисного", "Сюрпризу, нічого не підказую"] }], button: "Підказати", done: "Дякую! Тепер я точно знаю, що робити.", notify: "🎁 Різдвяна підказка від Мар'яни: хочеться {mood}" },
@@ -278,14 +289,10 @@ const DAYS = [
       { q: "Скільки разів Тарас переписував тексти цього календаря?", a: ["Один", "Три", "Десять", "Збився з рахунку"], r: 3 },
       { q: "Про кого Тарас думає, коли пише ці віконця?", a: ["Про роботу", "Про Доту", "Про тебе", "Про каву"], r: 2 }
     ], notify: "❓ Мар'яна пройшла тест про тебе: {v} (віконце 19)" },
-  /* 20 нд */ { type: "choice", special: true, title: "Квіти для тебе", text: "Взимку квітів мало, і саме тому хочу привезти тобі букет. Обери, які тобі до душі, і коли тобі зручно.", fields: [
+  /* 20 нд */ { type: "choice", special: true, title: "Квіти для тебе", text: "Взимку квітів мало, і саме тому хочу подарувати тобі букет. Обери, які тобі до душі, і я принесу їх на одну з наших найближчих зустрічей. Коли саме, не скажу. Нехай буде маленький сюрприз.", fields: [
       { id: "flower", label: "Квіти", options: ["Тюльпани", "Троянди", "Ранункулюси", "Хризантеми", "Гортензія", "Здивуй мене"] },
-      { id: "color", label: "Колір", options: ["Білі", "Ніжно-рожеві", "Червоні", "Пастельні мікс", "Будь-які"] },
-      { id: "day", label: "Коли", options: ["пн 21 грудня", "вт 22 грудня", "ср 23 грудня", "чт 24 грудня"] },
-      { id: "time", label: "Час", options: ["Вдень", "Ввечері, після 18:00"] },
-      { id: "where", label: "Куди привезти", input: "Адреса або «додому»" }
-    ], button: "Обрати букет", done: "Букет замовлено. Залишилося дочекатися.", notify: "💐 КВІТИ\nЩо: {flower}, {color}\nКоли: {day}, {time}\nКуди: {where}",
-    delivery: { what: "💐 Квіти: {flower}, {color}", time: "{time}", where: "{where}" } },
+      { id: "color", label: "Колір", options: ["Білі", "Ніжно-рожеві", "Червоні", "Пастельні мікс", "Будь-які"] }
+    ], button: "Обрати букет", done: "Букет обрано. Тепер чекай, коли я з'явлюся з ним 💐", notify: "💐 КВІТИ ДЛЯ МАР'ЯНИ (принести на одну з найближчих зустрічей)\nЩо: {flower}, {color}" },
   /* 21 пн */ { type: "story", title: "Про що ти мрієш", text: "Розкажи мені про свої мрії. Великі й маленькі. Що хочеш встигнути наступного року, куди поїхати, ким стати, що спробувати.\n\nЯ не сміятимусь. Мені правда важливо знати, що важливо для тебе.", placeholder: "Я мрію…", notify: "📖 Мрії Мар'яни (віконце 21):\n\n{v}" },
   /* 22 вт */ { type: "game", game: "tree", title: "Прикрась ялинку", intro: "Торкайся кружечків, щоб повісити іграшки. Коли прикрасиш усе, засвітиться зірка.", win: "Найгарніша ялинка в місті. Майже така гарна, як ти.", notify: "🎄 Мар'яна прикрасила ялинку (віконце 22)" },
   /* 23 ср */ { type: "game", game: "find", title: "Знайди сердечко", intro: "Серед сніжинок сховалося сердечко. Три раунди, кожен трохи складніший.", win: "Знайшла! Так само, як колись знайшла місце в моєму.", notify: "💗 Мар'яна знайшла всі сердечка (віконце 23)" },
@@ -401,7 +408,7 @@ function renderWall() {
   }
 }
 function backIcon(d) {
-  const ico = { story: "M4 19.5V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-1.5z M8 7h7 M8 11h7", note: "M4 6h16v12H4z M4 6l8 7 8-7", choice: "M12 3l2.6 5.6 6 .6-4.5 4 1.3 5.9L12 16l-5.4 3.1 1.3-5.9-4.5-4 6-.6z", task: "M5 12l4 4 10-10", game: "M6 10h4M8 8v4M15 11h.01M18 9h.01M7 5h10a4 4 0 0 1 4 4l-1 7a2.5 2.5 0 0 1-4.3 1.6L14 16h-4l-1.7 1.6A2.5 2.5 0 0 1 4 16L3 9a4 4 0 0 1 4-4z", scratch: "M4 8h16v10H4z M8 8v10 M12 4c-2 0-3 4 0 4s2-4 0-4z", fortune: "M4 14a8 8 0 0 1 16 0z", letter: "M5 3h10l4 4v14H5z", wish: "M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z", final: "M3 10h18v11H3z M12 10v11 M12 10c-3-6-8-3-5 0 M12 10c3-6 8-3 5 0" }[d.type] || "M12 3v18";
+  const ico = { story: "M4 19.5V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-1.5z M8 7h7 M8 11h7", note: "M4 6h16v12H4z M4 6l8 7 8-7", choice: "M12 3l2.6 5.6 6 .6-4.5 4 1.3 5.9L12 16l-5.4 3.1 1.3-5.9-4.5-4 6-.6z", task: "M5 12l4 4 10-10", game: "M6 10h4M8 8v4M15 11h.01M18 9h.01M7 5h10a4 4 0 0 1 4 4l-1 7a2.5 2.5 0 0 1-4.3 1.6L14 16h-4l-1.7 1.6A2.5 2.5 0 0 1 4 16L3 9a4 4 0 0 1 4-4z", scratch: "M4 8h16v10H4z M8 8v10 M12 4c-2 0-3 4 0 4s2-4 0-4z", fortune: "M4 14a8 8 0 0 1 16 0z", letter: "M5 3h10l4 4v14H5z", wish: "M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z", proposal: "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z", final: "M3 10h18v11H3z M12 10v11 M12 10c-3-6-8-3-5 0 M12 10c3-6 8-3 5 0" }[d.type] || "M12 3v18";
   return `<svg viewBox="0 0 24 24" fill="none" stroke="#f3c96f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${ico}"/></svg>`;
 }
 function tapDoor(n, el) {
@@ -584,6 +591,52 @@ const RENDER = {
     };
     $("sky").onclick = go; $("sky").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } };
   },
+  proposal(body, d, n) {
+    const prev = S.done[n];
+    body.innerHTML = `<p class="letter tale">${esc(d.text)}</p><p class="sign">— ${ME}</p>
+      <p class="p" style="font-weight:600">${esc(d.task)}</p>
+      <div class="prop-line" id="pLine">${d.words.map((w, k) => `<span class="wait" data-k="${k}">${"_ ".repeat(w.length).trim()}${k === d.words.length - 1 ? " ?" : ""}</span>`).join("")}</div>
+      <div id="pGame"></div><div id="pFinal"></div>`;
+    const line = [...$("pLine").children];
+    const reveal = (first) => {
+      line.forEach((el, k) => { el.classList.remove("wait"); el.textContent = d.words[k] + (k === d.words.length - 1 ? "?" : ""); });
+      $("pGame").innerHTML = "";
+      $("pFinal").innerHTML = `<div class="prop-card"><svg class="heart" viewBox="-12 -12 24 22" aria-hidden="true"><path d="${HEART}" fill="#ff6f8a"/></svg>
+        <p class="lead">${esc(d.lead)}</p><p class="ask">${esc(d.ask)}</p>
+        <div class="chips">${d.answers.map((a, k) => `<button class="chip${k === 0 ? " yes" : ""}${S.done[n]?.v === a.v ? " sel" : ""}" type="button" data-k="${k}">${esc(a.v)}</button>`).join("")}</div>
+        <div id="pRes" style="width:100%;text-align:left"></div></div>`;
+      if (S.done[n]?.v) { const a = d.answers.find(x => x.v === S.done[n].v); if (a) $("pRes").innerHTML = `<div class="done-box"><b>${esc(a.done)}</b><span class="small">Відповідь у мене. Можна змінити.</span></div>`; }
+      if (first) { confetti(80); [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .15, .8, "sine", .06)); setTimeout(() => $("pFinal").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }), 120); }
+      $("pFinal").querySelectorAll(".chip").forEach(c => c.onclick = async () => {
+        ac(); const a = d.answers[+c.dataset.k];
+        $("pFinal").querySelectorAll(".chip").forEach(x => x.classList.toggle("sel", x === c));
+        S.done[n] = { v: a.v }; save();
+        if (+c.dataset.k === 0) { confetti(160); sWin(); } else sTap();
+        await sendAndShow($("pRes"), a.tg, a.done, { event: "answer", day: n });
+      });
+    };
+    if (prev) { reveal(false); return; }
+    let wi = 0;
+    const word = () => {
+      const w = d.words[wi]; let pos = 0;
+      const letters = w.split("").map(ch => ({ ch })).sort(() => Math.random() - .5);
+      $("pGame").innerHTML = `<p class="small" style="text-align:center">Слово ${wi + 1} з ${d.words.length}</p><div class="ana-word" id="aw">${w.split("").map(() => "<i></i>").join("")}</div><div class="ana-tiles" id="at" style="margin-top:12px">${letters.map((l, k) => `<button type="button" data-k="${k}">${l.ch}</button>`).join("")}</div>`;
+      const slots = [...$("pGame").querySelectorAll("#aw i")];
+      $("pGame").querySelectorAll("#at button").forEach(b => b.onclick = () => {
+        ac(); const l = letters[+b.dataset.k];
+        if (l.ch === w[pos]) {
+          slots[pos].textContent = l.ch; b.disabled = true; pos++; sTap();
+          if (pos === w.length) {
+            tone(1320, 0, .3, "sine", .08);
+            line[wi].classList.remove("wait"); line[wi].textContent = w + (wi === d.words.length - 1 ? "?" : ""); wi++;
+            if (wi < d.words.length) setTimeout(word, 550);
+            else { S.done[n] = { v: "" }; save(); notify(`🔤 ${HER} зібрала слова в казці і бачить питання (віконце 11). Чекай відповідь…`); setTimeout(() => reveal(true), 600); }
+          }
+        } else { sNo(); $("aw").classList.remove("shakey"); void $("aw").offsetWidth; $("aw").classList.add("shakey"); }
+      });
+    };
+    word();
+  },
   final(body, d, n) {
     const picks = DAYS.map((x, i) => [x, i + 1]).filter(([x, k]) => x.type === "choice" && S.done[k]).map(([x, k]) => `<div><span>${esc(x.title)}:</span> <b>${esc(Object.values(S.done[k]).join(", "))}</b></div>`).join("");
     body.innerHTML = `<p class="letter">${esc(d.text)}</p><p class="sign">— ${ME}</p>${picks ? `<div class="summary"><span class="small">Що ти обрала за цей грудень</span>${picks}</div>` : ""}<p class="letter" style="text-align:center">${esc(d.ask)}</p><div class="chips" style="justify-content:center">${d.answers.map(a => `<button class="chip" type="button" data-v="${esc(a)}">${esc(a)}</button>`).join("")}</div><div id="fnRes"></div>`;
@@ -761,5 +814,6 @@ renderWall();
 /* відкрити сьогоднішнє, якщо прийшла за посиланням з #today */
 if (location.hash === "#today") { const t = todayIndex(); if (t >= 1 && t <= TOTAL) { const el = document.querySelector(`.door[data-n="${t}"]`); if (el) setTimeout(() => tapDoor(t, el), 400); } }
 </script>
+
 
 </body></html>
