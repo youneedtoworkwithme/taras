@@ -170,11 +170,19 @@ textarea.input.story { min-height: 220px; line-height: 1.25; }
 .cookie button:hover { transform: rotate(-8deg) scale(1.05); }
 .tale { font-size: 22px; line-height: 1.3; }
 .tdots { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-.tdots span { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font: 700 13px/1 var(--f-body); background: rgba(34,22,15,.08); color: rgba(34,22,15,.45); }
-.tdots span.on { background: var(--pine); color: #fff; }
-.tdots span.cur { background: var(--gold); color: var(--ink); box-shadow: 0 0 0 3px rgba(243,201,111,.35); }
+.tdots button { border: 0; cursor: pointer; padding: 0; }
+.tdots button:disabled { cursor: default; }
+.tfoot { position: sticky; bottom: -24px; margin: 0 -20px -24px; padding: 14px 20px calc(18px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(rgba(253,248,239,0), var(--paper) 30%); z-index: 3; }
+.tfoot .btn { width: 100%; }
+.tfoot .btn:disabled { opacity: .55; }
+.tfoot .btn.go { animation: nglow 1.8s ease-in-out infinite; }
+@keyframes nglow { 50% { box-shadow: 0 0 0 5px rgba(243,201,111,.55), 0 8px 26px rgba(168,33,58,.35); } }
+@media (min-width: 700px) { .tfoot { bottom: -26px; margin: 0 -28px -26px; padding-left: 28px; padding-right: 28px; } }
+.tdots span, .tdots button { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font: 700 13px/1 var(--f-body); background: rgba(34,22,15,.08); color: rgba(34,22,15,.45); }
+.tdots span.on, .tdots button.on { background: var(--pine); color: #fff; }
+.tdots span.cur, .tdots button.cur { background: var(--gold); color: var(--ink); box-shadow: 0 0 0 3px rgba(243,201,111,.35); }
 .tdots b { margin-left: 6px; font: 700 13px/1 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--cran-deep); }
-.tstage { display: flex; flex-direction: column; gap: 12px; padding-top: 6px; border-top: 1.5px dashed rgba(34,22,15,.15); animation: propIn .6s ease-out both; }
+.tstage { display: flex; flex-direction: column; gap: 12px; animation: propIn .6s ease-out both; }
 .tstage h3 { margin: 0; font-family: var(--f-display); font-size: 22px; }
 .tnum { font: 700 12px/1 var(--f-body); letter-spacing: .16em; text-transform: uppercase; color: var(--cran-deep); }
 .tbox { display: flex; flex-direction: column; gap: 12px; }
@@ -624,26 +632,36 @@ const RENDER = {
     const st = Object.assign({ stage: 0, pick: "", v: "" }, S.done[n] || {});
     const N5 = d.stages.length;
     const saveSt = () => { S.done[n] = Object.assign({}, st); save(); };
-    body.innerHTML = `<p class="p">${esc(d.intro)}</p><div class="tdots" id="tDots"></div><div id="tWrap" style="display:flex;flex-direction:column;gap:22px"></div>`;
-    const dots = () => { $("tDots").innerHTML = d.stages.map((x, k) => `<span class="${k < st.stage ? "on" : k === st.stage ? "cur" : ""}">${k + 1}</span>`).join("") + `<b>Глава ${Math.min(st.stage + 1, N5)} / ${N5}</b>`; };
-    const wrap = $("tWrap");
-    const nextBtn = (box, k, label) => {
-      if (k < st.stage) return;
-      const b = document.createElement("button"); b.className = "btn btn-main"; b.type = "button"; b.textContent = label; box.appendChild(b);
-      b.onclick = () => { b.remove(); st.stage = k + 1; saveSt(); dots(); sBell(); renderStage(k + 1, true); };
+    let cur = Math.min(st.stage, N5 - 1);
+    body.innerHTML = `${st.stage === 0 ? `<p class="p" id="tIntro">${esc(d.intro)}</p>` : ""}<div class="tdots" id="tDots"></div><div id="tWrap"></div><div class="tfoot" id="tFoot"><button class="btn btn-main" id="tNext" type="button" disabled></button></div>`;
+    const sheetEl = body.closest(".sheet");
+    const dots = () => {
+      $("tDots").innerHTML = d.stages.map((x, k) => `<button type="button" data-k="${k}" class="${k === cur ? "cur" : k < st.stage || (k <= st.stage && k !== cur) ? "on" : ""}" ${k > st.stage ? "disabled" : ""} aria-label="Глава ${k + 1}">${k + 1}</button>`).join("") + `<b>Глава ${cur + 1} / ${N5}</b>`;
+      $("tDots").querySelectorAll("button").forEach(b => b.onclick = () => { const k = +b.dataset.k; if (k <= st.stage && k !== cur) { cur = k; renderStage(k, true); } });
+    };
+    const wrap = $("tWrap"), foot = $("tFoot"), nb = $("tNext");
+    const ready = (k, label) => { if (k !== cur) return; nb.disabled = false; nb.textContent = label; nb.classList.add("go"); };
+    const nextBtn = (box, k, label) => ready(k, label);
+    nb.onclick = () => {
+      if (nb.disabled) return;
+      if (cur === st.stage) { st.stage = cur + 1; saveSt(); }
+      cur++; sBell(); if ($("tIntro")) $("tIntro").remove(); renderStage(cur, true);
     };
     const renderStage = (k, scroll) => {
       const x = d.stages[k];
+      wrap.innerHTML = "";
+      dots();
+      nb.disabled = true; nb.classList.remove("go"); nb.textContent = x.wait || ({ scratch: "Спершу зітри іній ❄️", pick: "Спершу обери відповідь", video: "Спершу подивись відео 🎬", hotcold: "Спершу знайди вікно 🏠" }[x.kind]) || "Далі"; foot.hidden = x.kind === "ask";
       const sec = document.createElement("section"); sec.className = "tstage";
-      sec.innerHTML = `<span class="tnum">Глава ${k + 1} / ${N5}</span><h3>${esc(x.title)}</h3>${x.text ? `<p class="letter tale">${esc(x.text)}</p>` : ""}<div class="tbox"></div><div class="tnext"></div>`;
+      sec.innerHTML = `<h3>${esc(x.title)}</h3>${x.text ? `<p class="letter tale">${esc(x.text)}</p>` : ""}<div class="tbox"></div><div class="tnext"></div>`;
       wrap.appendChild(sec);
       const box = sec.querySelector(".tbox"), nx = sec.querySelector(".tnext");
       const done = k < st.stage;
       if (x.kind === "scratch") {
         box.innerHTML = `<p class="p" style="font-weight:600">${esc(x.hint)}</p><div class="scratch"><div class="prize"><b>${esc(x.prize)}</b><span>${esc(x.prizeSub)}</span></div><canvas></canvas></div>`;
         const cv = box.querySelector("canvas");
-        if (done) { cv.remove(); nextBtn(nx, k, x.next); }
-        else requestAnimationFrame(() => frost(cv, () => { sWin(); confetti(50); nextBtn(nx, k, x.next); }));
+        if (done || st.scr) { cv.remove(); nextBtn(nx, k, x.next); }
+        else requestAnimationFrame(() => frost(cv, () => { st.scr = 1; saveSt(); sWin(); confetti(50); nextBtn(nx, k, x.next); }));
       }
       if (x.kind === "pick") {
         box.innerHTML = `<p class="p" style="font-weight:600">${esc(x.q)}</p><div class="chips">${x.options.map(o => `<button class="chip${st.pick === o ? " sel" : ""}" type="button" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div><div class="tr"></div>`;
@@ -660,7 +678,7 @@ const RENDER = {
         box.innerHTML = `<video class="tvideo" src="${x.src}" poster="${x.poster}" controls playsinline preload="metadata"></video>`;
         const v = box.querySelector("video"); let shown = false;
         const go = () => { if (shown) return; shown = true; nextBtn(nx, k, x.next); };
-        if (done) go();
+        if (done || st.vid) go();
         v.addEventListener("ended", () => { if (!st.vid) { st.vid = 1; saveSt(); notify(x.tg); } go(); });
         v.addEventListener("error", go);
       }
@@ -670,11 +688,11 @@ const RENDER = {
         box.innerHTML = `<p class="hint" aria-live="polite">${done ? "" : "Обери будь-яке вікно"}</p><div class="house"><div class="roof"></div><div class="wins">${Array.from({ length: NW }, (_, q) => `<button type="button" class="win" data-q="${q}" aria-label="Вікно ${q + 1}"></button>`).join("")}</div></div><div class="hres"></div>`;
         const wins = [...box.querySelectorAll(".win")], hint = box.querySelector(".hint");
         const found = () => { const w = wins[st.target]; w.classList.add("hot", "found"); w.innerHTML = `<svg viewBox="0 0 24 24"><path d="M4 7h16v11H4z M4 7l8 6 8-6" fill="#fff6e4" stroke="#a8213a" stroke-width="1.6" stroke-linejoin="round"/></svg>`; box.querySelector(".hres").innerHTML = `<div class="done-box"><b>${esc(x.found)}</b></div>`; hint.textContent = ""; };
-        if (done) { found(); nextBtn(nx, k, x.next); }
+        if (done || st.hc) { found(); nextBtn(nx, k, x.next); }
         else wins.forEach(w => w.onclick = () => {
           ac(); const q = +w.dataset.q, tq = st.target;
           const dd = Math.abs(q % COLS - tq % COLS) + Math.abs(Math.floor(q / COLS) - Math.floor(tq / COLS));
-          if (dd === 0) { wins.forEach(y => y.disabled = true); sWin(); confetti(70); found(); notify(x.tg); nextBtn(nx, k, x.next); return; }
+          if (dd === 0) { st.hc = 1; saveSt(); wins.forEach(y => y.disabled = true); sWin(); confetti(70); found(); notify(x.tg); nextBtn(nx, k, x.next); return; }
           const lv = dd === 1 ? ["Гаряче! 🔥", "h1"] : dd === 2 ? ["Тепліше ☀️", "h2"] : dd === 3 ? ["Прохолодно 🌤", "h3"] : ["Холодно ❄️", "h4"];
           w.className = "win " + lv[1]; hint.textContent = lv[0]; hint.classList.remove("pop"); void hint.offsetWidth; hint.classList.add("pop");
           tone(dd === 1 ? 880 : dd === 2 ? 660 : 440, 0, .15, "sine", .06);
@@ -708,11 +726,9 @@ const RENDER = {
         if (st.env) openLetter(false);
         else envB.onclick = () => { ac(); st.env = 1; saveSt(); notify(`✉️ ${HER} відкрила конверт і читає фінал казки (віконце 11)`); openLetter(true); };
       }
-      if (scroll) setTimeout(() => sec.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }), 80);
+      if (scroll && sheetEl) sheetEl.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
     };
-    dots();
-    for (let k = 0; k <= Math.min(st.stage, N5 - 1); k++) renderStage(k, false);
-    if (st.stage > 0) setTimeout(() => wrap.lastElementChild.scrollIntoView({ block: "start" }), 120);
+    renderStage(cur, false);
   },
   final(body, d, n) {
     const picks = DAYS.map((x, i) => [x, i + 1]).filter(([x, k]) => x.type === "choice" && S.done[k]).map(([x, k]) => `<div><span>${esc(x.title)}:</span> <b>${esc(Object.values(S.done[k]).join(", "))}</b></div>`).join("");
@@ -737,16 +753,17 @@ function frost(c, onDone) {
   g.globalCompositeOperation = "destination-out";
   let down = false, last = 0, fin = false;
   const at = e => { const b = c.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
-  const sc = (x, y) => { g.beginPath(); g.arc(x, y, 22, 0, 7); g.fill(); if (Date.now() - last > 60) { tone(1200 + Math.random() * 400, 0, .04, "sine", .02); last = Date.now(); } };
+  const sc = (x, y) => { g.beginPath(); g.arc(x, y, 38, 0, 7); g.fill(); if (Date.now() - last > 60) { tone(1200 + Math.random() * 400, 0, .04, "sine", .02); last = Date.now(); } };
   const check = () => {
     if (fin) return; const px = g.getImageData(0, 0, c.width, c.height).data; let cl = 0;
     for (let i = 3; i < px.length; i += 64) if (px[i] === 0) cl++;
-    if (cl / (px.length / 64) > .5) { fin = true; c.style.transition = "opacity .5s"; c.style.opacity = 0; setTimeout(() => c.remove(), 500); onDone(); }
+    if (cl / (px.length / 64) > .3) { fin = true; c.style.transition = "opacity .5s"; c.style.opacity = 0; setTimeout(() => c.remove(), 500); onDone(); }
   };
   c.addEventListener("pointerdown", e => { down = true; c.setPointerCapture(e.pointerId); sc(...at(e)); });
   c.addEventListener("pointermove", e => { if (down) sc(...at(e)); });
   c.addEventListener("pointerup", () => { down = false; check(); });
   c.addEventListener("pointercancel", () => { down = false; check(); });
+  c.addEventListener("pointermove", () => { if (down && Math.random() < .08) check(); });
 }
 
 /* ---------- міні-ігри ---------- */
