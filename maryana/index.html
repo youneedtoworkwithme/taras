@@ -230,6 +230,74 @@ textarea.input.story { min-height: 220px; line-height: 1.25; }
 .summary div { display: flex; gap: 8px; font-size: 15px; }
 .summary div b { min-width: 0; }
 
+
+/* казка-сторіз */
+.tale { position: fixed; inset: 0; z-index: 55; background: radial-gradient(120% 80% at 50% 0%, #0c1426 0%, #05080d 60%); color: #f4ead6; overflow: hidden; user-select: none; -webkit-user-select: none; animation: tlIn .5s ease-out; }
+@keyframes tlIn { from { opacity: 0; } }
+.tl-cv { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tl-bars { position: absolute; top: calc(10px + env(safe-area-inset-top, 0px)); left: max(12px, env(safe-area-inset-left, 0px)); right: 56px; display: flex; gap: 4px; z-index: 3; }
+.tl-bars i { flex: 1; height: 3px; border-radius: 2px; background: rgba(255,255,255,.18); overflow: hidden; }
+.tl-bars i b { display: block; height: 100%; width: 0; background: #f3c96f; transition: width .4s; }
+.tl-bars i.on b { width: 100%; } .tl-bars i.cur b { width: 100%; background: #fff3d6; box-shadow: 0 0 8px #f3c96f; }
+.tl-x { position: absolute; top: calc(2px + env(safe-area-inset-top, 0px)); right: max(8px, env(safe-area-inset-right, 0px)); z-index: 4; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255,255,255,.08); color: #f4ead6; display: grid; place-items: center; cursor: pointer; }
+.tl-x svg { width: 16px; height: 16px; }
+.tl-stage { position: absolute; inset: calc(40px + env(safe-area-inset-top, 0px)) max(22px, env(safe-area-inset-right, 0px)) calc(48px + env(safe-area-inset-bottom, 0px)) max(22px, env(safe-area-inset-left, 0px)); display: flex; z-index: 2; }
+.tl-sl { margin: auto; width: 100%; max-width: 460px; max-height: 100%; overflow: visible; display: flex; flex-direction: column; gap: 18px; align-items: center; text-align: center; animation: slIn .55s cubic-bezier(.2,.8,.2,1); }
+@keyframes slIn { from { opacity: 0; transform: translateY(14px); filter: blur(4px); } }
+.tl-text { font-family: var(--f-hand); font-weight: 600; font-size: clamp(30px, 8.4vw, 40px); line-height: 1.18; margin: 0; white-space: pre-line; text-shadow: 0 0 18px rgba(243,201,111,.35); text-wrap: balance; }
+.tl-h { font-family: var(--f-hand); font-weight: 700; font-size: clamp(46px, 13vw, 64px); line-height: 1; margin: 0; color: #f3c96f; text-shadow: 0 0 24px rgba(243,201,111,.55); text-wrap: balance; }
+.tl-sub { margin: 0; font-size: 15px; line-height: 1.5; color: rgba(244,234,214,.7); white-space: pre-line; }
+.tl-lantern { width: 22px; height: 22px; border-radius: 50%; background: #fff3d6; box-shadow: 0 0 20px 8px rgba(243,201,111,.7), 0 0 90px 40px rgba(243,201,111,.25); animation: lan 2.4s ease-in-out infinite; margin-bottom: 10px; }
+@keyframes lan { 50% { transform: scale(1.15); box-shadow: 0 0 26px 10px rgba(243,201,111,.8), 0 0 120px 50px rgba(243,201,111,.3); } }
+.tl-tap { position: absolute; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); left: 0; right: 0; text-align: center; font-size: 13px; letter-spacing: .08em; color: rgba(244,234,214,.5); z-index: 2; animation: tp 2s ease-in-out infinite; pointer-events: none; }
+@keyframes tp { 50% { opacity: .35; } }
+.tl-hint { margin: 0; font: 700 14px/1.3 var(--f-body); letter-spacing: .06em; text-transform: uppercase; color: #f3c96f; }
+.tl-hint.pop { animation: hp .4s; } @keyframes hp { 30% { transform: scale(1.12); } }
+.tl-fail { margin: 0; font-family: var(--f-hand); font-size: 28px; line-height: 1.2; color: #cfe0ff; animation: slIn .6s; }
+.tl-glass { position: relative; width: 100%; max-width: 340px; border-radius: 18px; overflow: hidden; touch-action: none; box-shadow: 0 0 0 1px rgba(255,255,255,.12); }
+.tl-glass-in { padding: 36px 22px; min-height: 190px; display: flex; flex-direction: column; justify-content: center; gap: 10px; background: radial-gradient(circle at 50% 40%, #2a2030, #0b0f1c); box-sizing: border-box; }
+.tl-glass-in b { font-family: var(--f-hand); font-size: 34px; line-height: 1.1; color: #fff3d6; text-shadow: 0 0 16px rgba(243,201,111,.6); }
+.tl-glass-in span { font-family: var(--f-hand); font-size: 24px; color: #cfe0ff; }
+.tl-glass canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; }
+.tl-cup { --h: 1; position: relative; border: 0; background: none; cursor: pointer; width: 190px; padding: 70px 0 0; color: #f4ead6; }
+.tl-cup svg { width: 100%; overflow: visible; } .tl-cup svg path { fill: none; stroke: rgb(calc(150 + 105 * var(--h)), calc(190 + 10 * var(--h)), calc(255 - 130 * var(--h))); stroke-width: 3.5; filter: drop-shadow(0 0 calc(4px + 14px * var(--h)) rgba(255,190,110,calc(.2 + .7 * var(--h)))); }
+.tl-cup svg path:first-child { fill: rgba(255,180,110,calc(.05 + .2 * var(--h))); }
+.tl-cup .st { position: absolute; left: 0; right: 30px; top: 0; height: 80px; display: flex; justify-content: center; gap: 18px; opacity: var(--h); }
+.tl-cup .st i { width: 6px; height: 60px; border-radius: 6px; background: linear-gradient(transparent, rgba(255,240,220,.8)); filter: blur(3px); animation: stm 1.6s ease-in-out infinite; }
+.tl-cup .st i:nth-child(2) { animation-delay: -.5s; } .tl-cup .st i:nth-child(3) { animation-delay: -1s; }
+@keyframes stm { 0% { transform: translateY(20px) scaleY(.6); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateY(-20px) skewX(12deg); opacity: 0; } }
+.tl-cup em { display: block; font-style: normal; font: 700 15px/1 var(--f-body); margin-top: 12px; letter-spacing: .06em; text-transform: uppercase; color: rgba(244,234,214,.75); }
+.tl-gar { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 12px; max-width: 320px; padding: 10px 0; }
+.tl-gar button { width: 38px; height: 38px; border-radius: 50%; border: 0; cursor: pointer; background: #1b2236; transform: translateY(calc(sin(var(--q) * 1rad) * 8px)); transition: background .2s, box-shadow .2s; }
+.tl-gar button.on { background: #ffe2a0; box-shadow: 0 0 14px 4px rgba(255,200,110,.75), 0 0 34px 10px rgba(255,170,90,.3); }
+.tl-gar button.on:nth-child(3n+1) { background: #ffc2c8; box-shadow: 0 0 14px 4px rgba(255,140,160,.7), 0 0 34px 10px rgba(255,120,150,.25); }
+.tl-gar button.on:nth-child(3n+2) { background: #e8ffb0; box-shadow: 0 0 14px 4px rgba(200,255,120,.6), 0 0 34px 10px rgba(180,255,110,.22); }
+.tl-q { margin: 6px 0 0; font: 700 16px/1.3 var(--f-body); color: #f3c96f; }
+.tl-opts { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 320px; }
+.tl-opts button, .tl-ans button { border: 1.5px solid rgba(244,234,214,.35); background: rgba(255,255,255,.06); color: #f4ead6; border-radius: 999px; padding: 13px 18px; font: 600 16px/1.2 var(--f-body); cursor: pointer; }
+.tl-opts button.sel { background: #f3c96f; color: #22160f; border-color: #f3c96f; }
+.tl-video video { width: 100%; max-height: 74vh; aspect-ratio: 9 / 16; border-radius: 18px; background: #000; object-fit: contain; box-shadow: 0 0 40px rgba(243,201,111,.18); }
+.tl-house { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: min(100%, 220px); padding: 14px; background: #0f1524; border-radius: 6px 6px 2px 2px; box-shadow: 0 -30px 0 -6px #0f1524, 0 0 0 1px rgba(255,255,255,.06); }
+.tl-house button { aspect-ratio: 3 / 4; border: 2px solid #2a3350; border-radius: 4px; background: #0a0e18; cursor: pointer; transition: background .25s, box-shadow .25s; }
+.tl-house button.h4 { background: #8fb2e0; box-shadow: 0 0 10px rgba(143,178,224,.5); } .tl-house button.h3 { background: #e9d89a; box-shadow: 0 0 10px rgba(233,216,154,.5); }
+.tl-house button.h2 { background: #ffb866; box-shadow: 0 0 14px rgba(255,184,102,.7); } .tl-house button.h1 { background: #ff7a4d; box-shadow: 0 0 18px rgba(255,122,77,.9); }
+.tl-house button.found { background: #ffd36b; box-shadow: 0 0 0 3px #fff3d6, 0 0 30px 10px rgba(255,200,90,.85); }
+.tl-sl.tl-letter, .tl-sl.tl-ask { overflow-y: auto; overflow-x: hidden; }
+.tl-letter { display: flex; flex-direction: column; gap: 16px; }
+.tl-line { font-size: clamp(25px, 6.8vw, 32px); }
+.tl-line.in { animation: slIn .9s ease-out; }
+.tl-line.last { color: #ffc9d2; text-shadow: 0 0 20px rgba(255,150,170,.6); font-size: clamp(32px, 9vw, 42px); }
+.tl-ask-sl, .tl-ask { margin: 0; }
+.tl-heart-sp { height: 22vh; flex: 0 0 auto; }
+.tl-lead { margin: 0; font-family: var(--f-hand); font-size: 24px; line-height: 1.2; color: rgba(244,234,214,.85); }
+.tl-ask { font-family: var(--f-hand); font-weight: 700; font-size: clamp(44px, 12vw, 58px); line-height: 1.02; color: #f3c96f; text-shadow: 0 0 26px rgba(243,201,111,.6); text-wrap: balance; }
+.tl-ans { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.tl-ans button.yes { background: #f3c96f; color: #22160f; border-color: #f3c96f; font-size: 18px; padding: 14px 28px; }
+.tl-ans button.sel { box-shadow: 0 0 0 3px #fff3d6; } .tl-ans button.sel:not(.yes) { background: rgba(255,255,255,.2); }
+.tl-res p { margin: 0; font-family: var(--f-hand); font-size: 28px; color: #fff3d6; }
+.tl-sign { margin: 0; align-self: flex-end; font-family: var(--f-hand); font-size: 28px; color: #f3c96f; }
+@media (prefers-reduced-motion: reduce) { .tl-sl, .tl-line.in, .tl-lantern, .tl-tap { animation: none; } }
+
 #fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; }
 .toast { position: fixed; left: 50%; top: calc(14px + env(safe-area-inset-top, 0px)); transform: translate(-50%, -20px); z-index: 70; background: var(--snow); color: var(--ink); padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: 15px; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; max-width: calc(100% - 32px); text-align: center; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
@@ -308,7 +376,7 @@ const DAYS = [
   /* 8 вт */ { type: "story", title: "Твій ідеальний зимовий день", text: "Опиши свій ідеальний зимовий день від ранку до вечора. Де ти прокидаєшся, що п'єш, куди йдеш, з ким, чим закінчується вечір.\n\nКажу одразу: питаю не просто так. Хочу колись зробити тобі такий день.", placeholder: "Я прокидаюся…", notify: "📖 Ідеальний зимовий день Мар'яни (віконце 8):\n\n{v}" },
   /* 9 ср */ { type: "note", title: "Що я в тобі помітив", text: "Кілька речей, які я помітив за той час, що ми разом.\n\nЗ тобою дуже легко говорити. Ніби ми знайомі набагато довше.\n\nУ тебе неймовірна усмішка, особливо коли ти намагаєшся не сміятися.\n\nТи уважна до дрібниць. Я це бачу і ціную.\n\nІ після кожної нашої зустрічі мій день стає кращим, ніж був. Я вже звик чекати наступної.", heart: true },
   /* 10 чт */ { type: "game", game: "memory", title: "Зимові пари", intro: "Відкривай по дві картки і знаходь однакові. Поспішати нікуди.", win: "Всі пари знайдено! У тебе чудова пам'ять. Сподіваюся, наші зустрічі ти теж запам'ятовуєш.", notify: "🧠 Мар'яна знайшла всі пари за {v} ходів (віконце 10)" },
-  /* 11 пт */ { type: "proposal", special: true, title: "Казка про Хранителя тепла", intro: "Сьогодні в тебе не просто віконце, а казка у п'яти главах. Кожна наступна відкривається, коли пройдеш попередню.", stages: [{"title": "Лист на вікні", "text": "Жив собі в одному старому місті Хранитель тепла.\n\nЩодня він дбав, щоб у чужих домах було тепло: щоб текла гаряча вода, гріли батареї і ніхто не мерз. Про тепло він знав майже все.\n\nАж якось грудневого ранку на його вікні проступив візерунок з інею. Придивився, а це лист.", "kind": "scratch", "hint": "Зітри іній, щоб прочитати лист.", "prize": "Знайди найтепліше в цьому місті до Різдва", "prizeSub": "Інакше я залишуся тут назавжди. Зима", "next": "Хранитель вирушив на пошуки →"}, {"title": "Пошуки", "text": "Першою він перевірив кав'ярню на розі. Там пахло корицею, і чашка гріла долоні. Але за десять хвилин кава вистигла.\n\nПотім ярмарок біля Оперного: гірлянди, музика, глінтвейн. Тепло, але тільки до півночі.\n\nХранитель сів на лавку й задумався: де шукати тепло, яке не вистигає?", "kind": "pick", "q": "А куди б пішла шукати ти?", "options": ["На каток", "Під ковдру з чаєм", "У стару книгарню", "На дах, ближче до зірок"], "reply": "Хранитель зазирнув і туди. Тепло. Але й воно вистигло, щойно він пішов. А часу лишалося все менше…", "tg": "🌟 Віконце 11, глава 2 з 5. На питання «Куди б ти пішла шукати тепло, яке не вистигає?» Мар'яна обрала: {v}", "next": "Що сталося тієї ночі? →"}, {"title": "Ніч перед світанком", "text": "Тієї ночі Хранитель не спав.\n\nЩо було далі, я не написав. Я це зняв. Увімкни звук 🔊", "kind": "video", "src": "kazka.mp4", "poster": "kazka.jpg", "tg": "🎬 Віконце 11, глава 3 з 5: Мар'яна додивилася відео", "next": "Шукати те саме вікно →"}, {"title": "Одне вікно", "text": "Вогник сховався за одним із вікон старого будинку. Але за яким?\n\nТоркайся вікон. Я підказуватиму: холодно чи тепліше.", "kind": "hotcold", "found": "Знайшла! За вікном лежав конверт з підписом: «Відкрити в останній главі».", "tg": "🏠 Віконце 11, глава 4 з 5: Мар'яна знайшла вікно і зараз відкриває конверт", "next": "Відкрити конверт →"}, {"title": "Остання глава", "kind": "ask", "letter": ["Найтепліше в цьому місті виявилося зовсім не місцем.", "Кава вистигає за десять хвилин. Ярмарок зачиняється опівночі. Ліхтарі гаснуть на світанку. А тепло біля того вогника не вистигало, навіть коли надворі мело.", "Бо це була дівчина. Неймовірно симпатична: усмішка, очі, сміх, коли вона намагається бути серйозною. Хранитель ловив себе на тому, що дивиться на неї довше, ніж годиться.", "А ще з нею можна було говорити. Не все в них було гладко: бували суперечки, бували образи, бувало, що хтось казав не те. Але щоразу вони сідали й говорили, чесно і по-дорослому, доки знову не ставало тепло. Хранитель знав: це найрідкісніше тепло з усіх.", "Зима прочитала це і відступила. А Хранителю лишилося зробити одне.", "Мар'яно, ця казка про тебе."], "lead": "Я вже питав тебе вживу. Тоді вийшло не так, як ти хотіла. Тож дозволю собі ще раз, тут, як у казці.", "ask": "Будеш моєю дівчиною?", "answers": [{"v": "Так 🤍", "done": "Тепер у цієї казки найкращий кінець. І це тільки початок 🤍", "tg": "💍 ВІКОНЦЕ 11\n\nНа питання «Будеш моєю дівчиною?» Мар'яна відповіла: ТАК 🤍🎉"}, {"v": "Ні, не хочу", "done": "Дякую, що чесно. Саме за це я тебе й ціную.", "tg": "💔 ВІКОНЦЕ 11\n\nНа питання «Будеш моєю дівчиною?» Мар'яна відповіла: «Ні, не хочу»."}, {"v": "Скажи мені це, будь ласка, особисто", "done": "Домовились. Спитаю, дивлячись тобі в очі.", "tg": "🗣 ВІКОНЦЕ 11\n\nНа питання «Будеш моєю дівчиною?» Мар'яна відповіла: «Скажи мені це, будь ласка, особисто».\nГотуй момент при зустрічі 😉"}]}] },
+  /* 11 пт */ { type: "tale", special: true, title: "Казка про Хранителя тепла", slides: [{"k": "cover", "title": "Казка про Хранителя тепла", "sub": "Торкайся екрана, щоб гортати далі.\nЗвук краще ввімкнути 🔊"}, {"k": "text", "text": "Жив собі в одному старому місті Хранитель тепла."}, {"k": "text", "text": "Щодня він дбав, щоб у чужих домах було тепло. Про тепло він знав майже все."}, {"k": "text", "text": "Крім одного: як це, коли гріє не батарея, а людина поруч."}, {"k": "frost", "text": "Одного грудневого ранку на його вікні проступив іній.", "hint": "Зітри іній пальцем", "prize": "Знайди найтепліше в цьому місті до Різдва", "sign": "Зима"}, {"k": "text", "text": "Інакше зима залишиться тут назавжди.\n\nХранитель накинув шарф і вирушив на пошуки."}, {"k": "cup", "text": "Першою була кав'ярня на розі.", "hint": "Тримай каву гарячою: торкайся чашки", "fail": "Як не старайся, за десять хвилин кава вистигла."}, {"k": "lights", "text": "Потім ярмарок біля Оперного.", "hint": "Не дай гірлянді згаснути: торкайся вогників", "fail": "Опівночі ярмарок зачинився."}, {"k": "pick", "text": "Хранитель сів на лавку. Де шукати тепло, яке не вистигає?", "q": "А куди б пішла шукати ти?", "options": ["На каток", "Під ковдру з чаєм", "У стару книгарню", "На дах, ближче до зірок"], "reply": "Він зазирнув і туди. Але й там тепло вистигло, щойно він пішов.", "tg": "🌟 Віконце 11. На питання «Куди б ти пішла шукати тепло, яке не вистигає?» Мар'яна обрала: {v}"}, {"k": "text", "text": "А часу лишалося все менше.\n\nТієї ночі Хранитель не спав."}, {"k": "video", "src": "kazka.mp4", "poster": "kazka.jpg", "tg": "🎬 Віконце 11: Мар'яна подивилася відео"}, {"k": "windows", "text": "Вогник сховався за одним із вікон старого будинку. За яким?", "tg": "🏠 Віконце 11: Мар'яна знайшла вікно і зараз читатиме фінал", "found": "Знайшла! За вікном лежав конверт."}, {"k": "letter", "lines": ["Найтепліше в цьому місті виявилося зовсім не місцем.", "Кава вистигає за десять хвилин. Ярмарок зачиняється опівночі. Ліхтарі гаснуть на світанку.", "А біля того вогника тепло не вистигало, навіть коли надворі мело.", "Бо це була дівчина. Неймовірно симпатична: усмішка, очі, сміх, коли вона намагається бути серйозною.", "А ще з нею можна говорити. Бувало всяке: і суперечки, і образи. Але щоразу вони сідали й говорили, доки знову не ставало тепло.", "Хранитель знав: це найрідкісніше тепло з усіх.", "Зима прочитала це і відступила.", "Мар'яно, ця казка про тебе."]}, {"k": "ask", "lead": "Я вже питав тебе вживу. Тоді вийшло не так, як ти хотіла. Тож дозволю собі ще раз, тут, як у казці.", "ask": "Будеш моєю дівчиною?", "answers": [{"v": "Так 🤍", "done": "Тепер у цієї казки найкращий кінець. І це тільки початок 🤍", "tg": "💍 ВІКОНЦЕ 11\n\nНа питання «Будеш моєю дівчиною?» Мар'яна відповіла: ТАК 🤍🎉"}, {"v": "Ні, не хочу", "done": "Дякую, що чесно. Саме за це я тебе й ціную.", "tg": "💔 ВІКОНЦЕ 11\n\nНа питання «Будеш моєю дівчиною?» Мар'яна відповіла: «Ні, не хочу»."}, {"v": "Скажи мені це, будь ласка, особисто", "done": "Домовились. Спитаю, дивлячись тобі в очі.", "tg": "🗣 ВІКОНЦЕ 11\n\nНа питання «Будеш моєю дівчиною?» Мар'яна відповіла: «Скажи мені це, будь ласка, особисто».\nГотуй момент при зустрічі 😉"}]}] },
   /* 12 сб */ { type: "story", title: "Що робить тебе щасливою", text: "Розкажи про речі, які завжди піднімають тобі настрій. Великі і зовсім дрібні: запах, пісня, місце, людина, смаколик.\n\nІ про одну, яка його псує. Щоб я знав, чого уникати 😄", placeholder: "Мені завжди стає краще, коли…", notify: "📖 Що робить Мар'яну щасливою (віконце 12):\n\n{v}" },
   /* 13 нд */ { type: "task", title: "Вечір турботи про себе", text: "Сьогодні неділя. Прошу тебе про одне: влаштуй собі вечір турботи. Маска, улюблений серіал, ковдра, щось смачне. Жодних справ і жодного почуття провини.\n\nТи заслуговуєш, щоб про тебе дбали. Сьогодні почни сама, а далі я допоможу.", button: "Влаштувала 🛁", done: "Пишаюся тобою. Так і треба.", notify: "🛁 Мар'яна влаштувала собі вечір турботи (віконце 13)" },
   /* 14 пн */ { type: "choice", title: "Наше наступне побачення", text: "Цього разу обираєш ти. Куди підемо?", fields: [{ id: "place", label: "Куди", options: ["Різдвяний ярмарок біля Оперного", "Каток", "Кав'ярня з настілками", "VR Dragon, реванш", "Прогулянка вечірнім Львовом", "Вирішуй ти"] }], button: "Обрати", done: "Домовились. Решту я організую.", notify: "📍 Наступне побачення: {place}" },
@@ -445,7 +513,7 @@ function renderWall() {
   }
 }
 function backIcon(d) {
-  const ico = { story: "M4 19.5V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-1.5z M8 7h7 M8 11h7", note: "M4 6h16v12H4z M4 6l8 7 8-7", choice: "M12 3l2.6 5.6 6 .6-4.5 4 1.3 5.9L12 16l-5.4 3.1 1.3-5.9-4.5-4 6-.6z", task: "M5 12l4 4 10-10", game: "M6 10h4M8 8v4M15 11h.01M18 9h.01M7 5h10a4 4 0 0 1 4 4l-1 7a2.5 2.5 0 0 1-4.3 1.6L14 16h-4l-1.7 1.6A2.5 2.5 0 0 1 4 16L3 9a4 4 0 0 1 4-4z", scratch: "M4 8h16v10H4z M8 8v10 M12 4c-2 0-3 4 0 4s2-4 0-4z", fortune: "M4 14a8 8 0 0 1 16 0z", letter: "M5 3h10l4 4v14H5z", wish: "M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z", proposal: "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z", final: "M3 10h18v11H3z M12 10v11 M12 10c-3-6-8-3-5 0 M12 10c3-6 8-3 5 0" }[d.type] || "M12 3v18";
+  const ico = { story: "M4 19.5V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-1.5z M8 7h7 M8 11h7", note: "M4 6h16v12H4z M4 6l8 7 8-7", choice: "M12 3l2.6 5.6 6 .6-4.5 4 1.3 5.9L12 16l-5.4 3.1 1.3-5.9-4.5-4 6-.6z", task: "M5 12l4 4 10-10", game: "M6 10h4M8 8v4M15 11h.01M18 9h.01M7 5h10a4 4 0 0 1 4 4l-1 7a2.5 2.5 0 0 1-4.3 1.6L14 16h-4l-1.7 1.6A2.5 2.5 0 0 1 4 16L3 9a4 4 0 0 1 4-4z", scratch: "M4 8h16v10H4z M8 8v10 M12 4c-2 0-3 4 0 4s2-4 0-4z", fortune: "M4 14a8 8 0 0 1 16 0z", letter: "M5 3h10l4 4v14H5z", wish: "M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z", tale: "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z", proposal: "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z", final: "M3 10h18v11H3z M12 10v11 M12 10c-3-6-8-3-5 0 M12 10c3-6 8-3 5 0" }[d.type] || "M12 3v18";
   return `<svg viewBox="0 0 24 24" fill="none" stroke="#f3c96f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${ico}"/></svg>`;
 }
 function tapDoor(n, el) {
@@ -464,6 +532,7 @@ function tapDoor(n, el) {
 /* ---------- лист-вікно ---------- */
 let sheetCleanup = null;
 function openSheet(n) {
+  if (DAYS[n - 1].type === "tale") { openTale(n); return; }
   closeSheet();
   const d = DAYS[n - 1];
   const bg = document.createElement("div"); bg.className = "sheet-bg"; bg.id = "sheetBg";
@@ -764,6 +833,167 @@ function frost(c, onDone) {
   c.addEventListener("pointerup", () => { down = false; check(); });
   c.addEventListener("pointercancel", () => { down = false; check(); });
   c.addEventListener("pointermove", () => { if (down && Math.random() < .08) check(); });
+}
+
+
+/* ---------- віконце-казка: повноекранні «сторіз» ---------- */
+function openTale(n) {
+  const d = DAYS[n - 1], SL = d.slides, NS = SL.length;
+  const st = Object.assign({ i: 0, max: 0, pick: "", v: "", vid: 0, hc: 0, tgt: null, lt: 0 }, S.done[n] && S.done[n].max != null ? S.done[n] : {});
+  const sv = () => { S.done[n] = Object.assign({}, st); save(); };
+  const ov = document.createElement("div"); ov.className = "tale"; ov.id = "tale";
+  ov.innerHTML = `<canvas class="tl-cv"></canvas><div class="tl-bars">${SL.map(() => "<i><b></b></i>").join("")}</div>
+    <button class="tl-x" type="button" aria-label="Закрити"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="tl-stage" aria-live="polite"></div><div class="tl-tap">торкнись, щоб гортати ›</div>`;
+  document.body.appendChild(ov); document.body.style.overflow = "hidden";
+  const stage = ov.querySelector(".tl-stage"), bars = [...ov.querySelectorAll(".tl-bars i")], tapHint = ov.querySelector(".tl-tap");
+  // ---- живий фон зі світних точок (як у відео); у фіналі збирається в серце
+  const cv = ov.querySelector(".tl-cv"), g = cv.getContext("2d"); let Wc, Hc, dpr = Math.min(2, devicePixelRatio || 1);
+  const P = Array.from({ length: 240 }, (_, k) => ({ x: Math.random(), y: Math.random(), z: Math.random(), ph: Math.random() * 6.28, s: k < 50 }));
+  let heart = 0, heartT = 0, raf = 0, warmth = .5;
+  const size = () => { Wc = ov.clientWidth; Hc = ov.clientHeight; cv.width = Wc * dpr; cv.height = Hc * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  size(); addEventListener("resize", size);
+  const hp = k => { const a = k / P.length * Math.PI * 2; const x = 16 * Math.sin(a) ** 3, y = 13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a); return [x, -y]; };
+  const loop = now => {
+    const t = now / 1000; g.clearRect(0, 0, Wc, Hc);
+    heart += ((heartT ? 1 : 0) - heart) * .03;
+    const hs = Math.min(Wc, Hc * .7) / 52, hx = Wc / 2, hy = Hc * .2;
+    P.forEach((p, k) => {
+      let x, y;
+      if (p.s) { x = ((p.x + Math.sin(t * .3 + p.ph) * .02) * Wc); y = ((p.y + t * .02 * (.4 + p.z)) % 1) * Hc; }
+      else { x = (p.x + .03 * Math.sin(t * .25 + p.ph)) * Wc; y = (p.y + .02 * Math.cos(t * .2 + p.ph)) * Hc; }
+      if (heart > .01 && !p.s) { const [a, b] = hp(k); const tx = hx + a * hs + Math.sin(t + p.ph) * 1.5, ty = hy + b * hs + Math.cos(t * 1.3 + p.ph) * 1.5; x += (tx - x) * heart; y += (ty - y) * heart; }
+      const br = p.s ? .12 + .1 * p.z : (.12 + .38 * Math.max(0, Math.sin(t * (.6 + p.z) + p.ph)) ** 3) * (.55 + .45 * warmth) + heart * .55;
+      const r = p.s ? .8 + 1.1 * p.z : (1 + 1.6 * p.z) * (1 - .4 * heart);
+      const col = p.s ? "200,220,255" : (heart > .3 ? "255,150,170" : "255,205,130");
+      const gr = g.createRadialGradient(x, y, 0, x, y, r * 4); gr.addColorStop(0, `rgba(${col},${br})`); gr.addColorStop(.25, `rgba(${col},${br * .45})`); gr.addColorStop(1, `rgba(${col},0)`);
+      g.fillStyle = gr; g.beginPath(); g.arc(x, y, r * 4, 0, 7); g.fill();
+    });
+    raf = requestAnimationFrame(loop);
+  };
+  raf = requestAnimationFrame(loop);
+  let locked = false, cleanup = null;
+  const close = () => { cancelAnimationFrame(raf); if (cleanup) cleanup(); removeEventListener("resize", size); ov.remove(); document.body.style.overflow = ""; renderWall(); };
+  ov.querySelector(".tl-x").onclick = e => { e.stopPropagation(); close(); };
+  const unlock = () => { locked = false; ov.classList.add("can"); };
+  const paint = () => bars.forEach((b, k) => b.className = k < st.i ? "on" : k === st.i ? "cur" : "");
+  const go = k => {
+    if (k < 0 || k >= NS) return;
+    if (cleanup) { cleanup(); cleanup = null; }
+    st.i = k; st.max = Math.max(st.max, k); sv(); paint();
+    const x = SL[k]; locked = false; ov.classList.remove("can"); heartT = 0;
+    tapHint.hidden = !(k === 0 || x.k === "text");
+    stage.innerHTML = ""; const el = document.createElement("div"); el.className = "tl-sl tl-" + x.k; stage.appendChild(el);
+    const T = s => `<p class="tl-text">${esc(s)}</p>`;
+    if (x.k === "cover") { el.innerHTML = `<div class="tl-lantern"></div><h2 class="tl-h">${esc(x.title)}</h2><p class="tl-sub">${esc(x.sub)}</p>`; }
+    if (x.k === "text") el.innerHTML = T(x.text);
+    if (x.k === "frost") {
+      el.innerHTML = T(x.text) + `<p class="tl-hint">${esc(x.hint)}</p><div class="tl-glass"><div class="tl-glass-in"><b>${esc(x.prize)}</b><span>— ${esc(x.sign)}</span></div><canvas></canvas></div>`;
+      const c = el.querySelector("canvas");
+      if (k < st.max) { c.remove(); } else { locked = true; requestAnimationFrame(() => frost(c, () => { sWin(); unlock(); })); }
+    }
+    if (x.k === "cup") {
+      el.innerHTML = T(x.text) + `<p class="tl-hint">${esc(x.hint)}</p><button type="button" class="tl-cup" aria-label="Чашка кави"><span class="st"><i></i><i></i><i></i></span><svg viewBox="0 0 120 100"><path d="M14 20h76l-8 62a10 10 0 0 1-10 8H32a10 10 0 0 1-10-8z" /><path d="M90 34h6a14 14 0 0 1 0 28h-8" fill="none"/></svg><em>Гаряча</em></button><p class="tl-fail" hidden>${esc(x.fail)}</p>`;
+      const cup = el.querySelector(".tl-cup"), lab = cup.querySelector("em"); let heat = 1, taps = 0, t0 = performance.now(), dead = k < st.max, rq = 0;
+      const show = () => { cup.style.setProperty("--h", heat.toFixed(3)); lab.textContent = heat > .66 ? "Гаряча" : heat > .33 ? "Тепла" : heat > .05 ? "Вистигає…" : "Холодна"; };
+      const fin = () => { dead = true; heat = 0; show(); el.querySelector(".tl-fail").hidden = false; tone(392, 0, .5, "sine", .06); unlock(); };
+      if (dead) { heat = 0; show(); el.querySelector(".tl-fail").hidden = false; unlock(); }
+      else {
+        locked = true;
+        const tick = () => { const el2 = (performance.now() - t0) / 1000; heat -= (.004 + .0016 * el2 + .0016 * taps); if (heat <= .02) return fin(); show(); rq = requestAnimationFrame(tick); };
+        rq = requestAnimationFrame(tick); cleanup = () => cancelAnimationFrame(rq);
+        cup.onclick = e => { e.stopPropagation(); if (dead) return; ac(); taps++; heat = Math.min(1, heat + .22); tone(660 + 40 * taps, 0, .12, "sine", .05); show(); };
+      }
+      show();
+    }
+    if (x.k === "lights") {
+      const NB = 11;
+      el.innerHTML = T(x.text) + `<p class="tl-hint">${esc(x.hint)}</p><div class="tl-gar">${Array.from({ length: NB }, (_, q) => `<button type="button" class="on" style="--q:${q}" aria-label="Вогник"></button>`).join("")}</div><p class="tl-fail" hidden>${esc(x.fail)}</p>`;
+      const bs = [...el.querySelectorAll(".tl-gar button")]; let tm = 0, dead = k < st.max, t0 = performance.now();
+      const fin = () => { dead = true; bs.forEach(b => b.className = ""); el.querySelector(".tl-fail").hidden = false; tone(330, 0, .6, "sine", .06); unlock(); };
+      if (dead) { bs.forEach(b => b.className = ""); el.querySelector(".tl-fail").hidden = false; unlock(); }
+      else {
+        locked = true;
+        const step = () => {
+          const lit = bs.filter(b => b.className === "on"); const el2 = (performance.now() - t0) / 1000;
+          if (!lit.length || el2 > 9) return fin();
+          lit[Math.floor(Math.random() * lit.length)].className = ""; tone(900 - lit.length * 40, 0, .08, "sine", .03);
+          tm = setTimeout(step, Math.max(110, 620 - el2 * 70));
+        };
+        tm = setTimeout(step, 900); cleanup = () => clearTimeout(tm);
+        bs.forEach(b => b.onclick = e => { e.stopPropagation(); if (dead) return; ac(); b.className = "on"; tone(1320, 0, .1, "sine", .05); });
+      }
+    }
+    if (x.k === "pick") {
+      el.innerHTML = T(x.text) + `<p class="tl-q">${esc(x.q)}</p><div class="tl-opts">${x.options.map(o => `<button type="button" class="${st.pick === o ? "sel" : ""}" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div><p class="tl-fail"${st.pick ? "" : " hidden"}>${esc(x.reply)}</p>`;
+      if (!st.pick) locked = true; else unlock();
+      el.querySelectorAll(".tl-opts button").forEach(b => b.onclick = e => {
+        e.stopPropagation(); ac(); const first = !st.pick; st.pick = b.dataset.v; sv();
+        el.querySelectorAll(".tl-opts button").forEach(y => y.classList.toggle("sel", y === b)); el.querySelector(".tl-fail").hidden = false; sTap();
+        notify(fill(x.tg, { v: st.pick })); if (first) unlock();
+      });
+    }
+    if (x.k === "video") {
+      el.innerHTML = `<video src="${x.src}" poster="${x.poster}" playsinline controls preload="metadata"></video>`;
+      const v = el.querySelector("video");
+      if (st.vid) unlock(); else locked = true;
+      v.addEventListener("click", e => e.stopPropagation());
+      v.addEventListener("ended", () => { if (!st.vid) { st.vid = 1; sv(); notify(x.tg); } unlock(); });
+      v.addEventListener("error", unlock);
+      cleanup = () => { try { v.pause(); } catch (e) {} };
+    }
+    if (x.k === "windows") {
+      const C = 3, R = 5, NW = C * R;
+      if (st.tgt == null) { st.tgt = 1 + Math.floor(Math.random() * (NW - 2)); sv(); }
+      el.innerHTML = T(x.text) + `<p class="tl-hint tl-hc">${st.hc ? "" : "Торкайся вікон: я підкажу, холодно чи тепліше"}</p><div class="tl-house">${Array.from({ length: NW }, (_, q) => `<button type="button" data-q="${q}" aria-label="Вікно ${q + 1}"></button>`).join("")}</div><p class="tl-fail" hidden>${esc(x.found)}</p>`;
+      const ws = [...el.querySelectorAll(".tl-house button")], hint = el.querySelector(".tl-hc");
+      const found = () => { ws[st.tgt].className = "hot found"; el.querySelector(".tl-fail").hidden = false; hint.textContent = ""; unlock(); };
+      if (st.hc) found(); else locked = true;
+      ws.forEach(w => w.onclick = e => {
+        e.stopPropagation(); if (st.hc) return; ac(); const q = +w.dataset.q, t = st.tgt;
+        const dd = Math.abs(q % C - t % C) + Math.abs(Math.floor(q / C) - Math.floor(t / C));
+        if (dd === 0) { st.hc = 1; sv(); sWin(); confetti(60); notify(x.tg); return found(); }
+        const lv = dd === 1 ? ["Гаряче! 🔥", "h1"] : dd === 2 ? ["Тепліше ☀️", "h2"] : dd === 3 ? ["Прохолодно 🌤", "h3"] : ["Холодно ❄️", "h4"];
+        w.className = lv[1]; hint.textContent = lv[0]; hint.classList.remove("pop"); void hint.offsetWidth; hint.classList.add("pop");
+        tone(dd === 1 ? 880 : dd === 2 ? 660 : 440, 0, .15, "sine", .06);
+      });
+    }
+    if (x.k === "letter") {
+      el.innerHTML = `<div class="tl-letter"></div><p class="tl-hint tl-more">торкнись, щоб читати далі</p>`;
+      const box = el.querySelector(".tl-letter"), more = el.querySelector(".tl-more");
+      const shown = k < st.max ? x.lines.length : Math.max(1, st.lt);
+      let m = 0;
+      const add = anim => { const pp = document.createElement("p"); pp.className = "tl-text tl-line" + (anim ? " in" : ""); pp.textContent = x.lines[m]; if (m === x.lines.length - 1) pp.classList.add("last"); box.appendChild(pp); m++; st.lt = m; sv(); warmth = m / x.lines.length; if (m >= x.lines.length) { more.hidden = true; unlock(); } };
+      while (m < shown) add(false);
+      if (m < x.lines.length) { locked = true; el.onclick = e => { e.stopPropagation(); if (m < x.lines.length) { add(true); tone(523 + m * 40, 0, .4, "sine", .04); box.lastChild.scrollIntoView({ behavior: "smooth", block: "end" }); } else go(k + 1); }; }
+      else el.onclick = e => { e.stopPropagation(); go(k + 1); };
+    }
+    if (x.k === "ask") {
+      heartT = 1; tapHint.hidden = true;
+      el.innerHTML = `<div class="tl-heart-sp"></div><p class="tl-lead">${esc(x.lead)}</p><p class="tl-ask">${esc(x.ask)}</p><div class="tl-ans">${x.answers.map((a, q) => `<button type="button" data-k="${q}" class="${q === 0 ? "yes" : ""}${st.v === a.v ? " sel" : ""}">${esc(a.v)}</button>`).join("")}</div><div class="tl-res"></div><p class="tl-sign">— ${ME}</p>`;
+      const res = el.querySelector(".tl-res");
+      if (st.v) { const a = x.answers.find(y => y.v === st.v); if (a) res.innerHTML = `<p>${esc(a.done)}</p>`; }
+      else { [523, 659, 784, 1047].forEach((f, q) => tone(f, .8 + q * .18, .9, "sine", .06)); }
+      el.querySelectorAll(".tl-ans button").forEach(b => b.onclick = async e => {
+        e.stopPropagation(); ac(); const a = x.answers[+b.dataset.k];
+        el.querySelectorAll(".tl-ans button").forEach(y => y.classList.toggle("sel", y === b));
+        st.v = a.v; sv(); if (+b.dataset.k === 0) { confetti(180); sWin(); } else sTap();
+        res.innerHTML = `<p>${esc(a.done)}</p>`;
+        const ok = await notify(a.tg, { event: "answer", day: n });
+        if (!ok && !PREVIEW) { res.insertAdjacentHTML("beforeend", fallbackHtml(a.tg)); bindFallback(a.tg); }
+      });
+      locked = true;
+    }
+  };
+  ov.addEventListener("click", e => {
+    if (e.target.closest(".tl-x")) return;
+    const left = e.clientX < ov.clientWidth * .28;
+    if (left) { if (st.i > 0) { go(st.i - 1); sTap(); } return; }
+    if (locked) { const h = stage.querySelector(".tl-hint"); if (h) { h.classList.remove("pop"); void h.offsetWidth; h.classList.add("pop"); } return; }
+    ac(); if (st.i < NS - 1) { go(st.i + 1); tone(784, 0, .12, "sine", .03); }
+  });
+  addEventListener("keydown", function kd(e) { if (!document.getElementById("tale")) return removeEventListener("keydown", kd); if (e.key === "Escape") close(); if (e.key === "ArrowRight" && !locked) go(st.i + 1); if (e.key === "ArrowLeft") go(st.i - 1); });
+  go(Math.min(st.i, NS - 1));
 }
 
 /* ---------- міні-ігри ---------- */
