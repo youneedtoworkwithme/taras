@@ -169,6 +169,16 @@ textarea.input.story { min-height: 220px; line-height: 1.25; }
 .cookie button { border: 0; background: none; cursor: pointer; font-size: 84px; line-height: 1; transition: transform .2s; }
 .cookie button:hover { transform: rotate(-8deg) scale(1.05); }
 .tale { font-size: 22px; line-height: 1.3; }
+.tdots { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.tdots span { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font: 700 13px/1 var(--f-body); background: rgba(34,22,15,.08); color: rgba(34,22,15,.45); }
+.tdots span.on { background: var(--pine); color: #fff; }
+.tdots span.cur { background: var(--gold); color: var(--ink); box-shadow: 0 0 0 3px rgba(243,201,111,.35); }
+.tdots b { margin-left: 6px; font: 700 13px/1 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--cran-deep); }
+.tstage { display: flex; flex-direction: column; gap: 12px; padding-top: 6px; border-top: 1.5px dashed rgba(34,22,15,.15); animation: propIn .6s ease-out both; }
+.tstage h3 { margin: 0; font-family: var(--f-display); font-size: 22px; }
+.tnum { font: 700 12px/1 var(--f-body); letter-spacing: .16em; text-transform: uppercase; color: var(--cran-deep); }
+.tbox { display: flex; flex-direction: column; gap: 12px; }
+.tvideo { width: 100%; max-height: 72vh; aspect-ratio: 9 / 16; border-radius: 18px; background: #0b1730; object-fit: contain; }
 .prop-line { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; min-height: 34px; font: 800 22px/1.3 var(--f-display); color: var(--cran-deep); text-align: center; }
 .prop-line span.wait { color: rgba(34,22,15,.18); }
 .prop-card { background: linear-gradient(160deg, #0b1730, #1d2f55); color: #f4f8fc; border-radius: 22px; padding: 26px 20px; display: flex; flex-direction: column; gap: 16px; align-items: center; text-align: center; box-shadow: 0 0 0 2px var(--gold), 0 12px 40px rgba(243,201,111,.35); animation: propIn .9s ease-out both; }
@@ -271,7 +281,7 @@ const DAYS = [
   /* 8 вт */ { type: "story", title: "Твій ідеальний зимовий день", text: "Опиши свій ідеальний зимовий день від ранку до вечора. Де ти прокидаєшся, що п'єш, куди йдеш, з ким, чим закінчується вечір.\n\nКажу одразу: питаю не просто так. Хочу колись зробити тобі такий день.", placeholder: "Я прокидаюся…", notify: "📖 Ідеальний зимовий день Мар'яни (віконце 8):\n\n{v}" },
   /* 9 ср */ { type: "note", title: "Що я в тобі помітив", text: "Кілька речей, які я помітив за той час, що ми разом.\n\nЗ тобою дуже легко говорити. Ніби ми знайомі набагато довше.\n\nУ тебе неймовірна усмішка, особливо коли ти намагаєшся не сміятися.\n\nТи уважна до дрібниць. Я це бачу і ціную.\n\nІ після кожної нашої зустрічі мій день стає кращим, ніж був. Я вже звик чекати наступної.", heart: true },
   /* 10 чт */ { type: "game", game: "memory", title: "Зимові пари", intro: "Відкривай по дві картки і знаходь однакові. Поспішати нікуди.", win: "Всі пари знайдено! У тебе чудова пам'ять. Сподіваюся, наші зустрічі ти теж запам'ятовуєш.", notify: "🧠 Мар'яна знайшла всі пари за {v} ходів (віконце 10)" },
-  /* 11 пт */ { type: "proposal", special: true, title: "Казка про Хранителя тепла", text: "Жив собі в одному старому місті Хранитель тепла.\n\nЩодня він дбав, щоб у чужих домах було тепло: щоб текла гаряча вода, гріли батареї і ніхто не мерз узимку. Про тепло він знав майже все. Крім одного: як це буває, коли гріє не батарея, а людина поруч.\n\nЯкось восени він зустрів дівчину. Як її звали, ти вже здогадалася.\n\nСпершу він помітив, яка вона неймовірно симпатична. Ловив себе на тому, що дивиться на неї довше, ніж годиться, і зовсім не хоче відводити погляд. Її усмішка, її очі, те, як вона сміється, коли намагається бути серйозною.\n\nАле найбільше його здивувало інше. З нею можна було говорити. По-справжньому: чесно, спокійно, по-дорослому. Без ігор, без натяків, без образ на рівному місці. Сказати, що думаєш, і бути почутим. Почути, що думає вона, і зрозуміти.\n\nХранитель бачив багато людей і знав: це рідкісний скарб. Рідший, ніж сніг у Львові на Різдво. Він цінував це в ній з першої розмови. І цінує щодня.\n\nВони гуляли, грали, говорили до пізнього вечора, і з кожною зустріччю йому ставало тепліше. А одного разу вони дійшли до розмови, яку обоє запам'ятали: він так і не поставив їй одного важливого питання. Того самого, головного.\n\nХранитель усміхнувся і подумав: таке питання не ставлять між справами. На нього заслуговує окрема казка.\n\nТому він і написав цю.\n\nАле от біда: останні слова казки зимовий вітер розсипав на літери. Без них вона не закінчиться.", task: "Збери розсипані слова, і казка закінчиться. Натискай літери по порядку.", words: ["БУДЕШ", "МОЄЮ", "ДІВЧИНОЮ"], lead: "Я вже казав тобі це вживу, тож дозволю собі зробити це й тут.", ask: "Мар'яно, будеш моєю дівчиною?", answers: [{ v: "Так 🤍", done: "Тепер у цієї казки найкращий кінець. І це тільки початок 🤍", tg: "💍 ВІКОНЦЕ 11\n\nНа питання «Будеш моєю дівчиною?» Мар'яна відповіла: ТАК 🤍🎉" }, { v: "Ні, не хочу", done: "Дякую, що чесно. Саме за це я тебе й ціную.", tg: "💔 ВІКОНЦЕ 11\n\nНа питання «Будеш моєю дівчиною?» Мар'яна відповіла: «Ні, не хочу»." }, { v: "Скажи мені це, будь ласка, особисто", done: "Домовились. Спитаю, дивлячись тобі в очі.", tg: "🗣 ВІКОНЦЕ 11\n\nНа питання «Будеш моєю дівчиною?» Мар'яна відповіла: «Скажи мені це, будь ласка, особисто».\nГотуй момент при зустрічі 😉" }] },
+  /* 11 пт */ { type: "proposal", special: true, title: "Казка про Хранителя тепла", intro: "Сьогодні в тебе не просто віконце, а казка у п'яти главах. Кожна наступна відкривається, коли пройдеш попередню.", stages: [{"title": "Хранитель тепла", "text": "Жив собі в одному старому місті Хранитель тепла.\n\nЩодня він дбав, щоб у чужих домах було тепло: щоб текла гаряча вода, гріли батареї і ніхто не мерз узимку. Про тепло він знав майже все. Крім одного: як це, коли гріє не батарея, а людина поруч.\n\nАж якось восени в його місті з'явилася вона.", "kind": "scratch", "hint": "Зітри іній з вікна, щоб побачити, хто це був.", "prize": "Мар'яна", "prizeSub": "Так-так, ця казка про тебе 🙂", "next": "Що було далі? →"}, {"title": "Що він у ній побачив", "text": "Спершу він помітив, яка вона неймовірно симпатична. Її усмішку. Її очі. Те, як вона сміється, коли намагається бути серйозною. Він ловив себе на тому, що дивиться на неї довше, ніж годиться, і зовсім не хоче відводити погляд.\n\nА потім помітив дещо рідше. Не все в них було гладко: бували суперечки, бували образи, бувало, що хтось казав не те. Але щоразу вони сідали й говорили. Чесно, по-дорослому, доки знову не ставало тепло.\n\nХранитель бачив багато людей і знав: уміти так говорити — справжній скарб. Він цінував це в ній. І цінує щодня.", "kind": "pick", "q": "Як думаєш, що Хранитель цінує в ній найбільше?", "options": ["Усмішку", "Очі", "Те, що з нею можна говорити", "Усе одразу"], "reply": "Правильна відповідь: усе одразу. А розмови особливо 🤍", "tg": "🌟 Віконце 11, етап 2 з 5. На питання «Що Хранитель цінує в ній найбільше?» Мар'яна обрала: {v}", "next": "А далі сталося те, що ви обоє пам'ятаєте… →"}, {"title": "Перша спроба", "text": "Вони гуляли, грали, говорили до пізнього вечора, і з кожною зустріччю Хранителю ставало тепліше.\n\nА що було далі, я не написав. Я це зняв. Увімкни звук 🔊", "kind": "video", "src": "kazka.mp4", "poster": "kazka.jpg", "tg": "🎬 Віконце 11, етап 3 з 5: Мар'яна додивилася відео до кінця", "next": "Відчинити останні двері →"}, {"title": "Ключ", "text": "У кожної казки є двері в останню главу. Ці зачинені на три слова. Вітер розсипав їх на літери.\n\nЗбери їх. Натискай літери по порядку.", "kind": "words", "words": ["БУДЕШ", "МОЄЮ", "ДІВЧИНОЮ"], "tg": "🔑 Віконце 11, етап 4 з 5: Мар'яна зібрала слова і зараз бачить питання. Чекай відповідь…"}, {"title": "Остання глава", "kind": "ask", "lead": "Я вже питав тебе вживу. Тоді вийшло не так, як ти хотіла. Тож дозволю собі зробити це ще раз, тут, як у казці.", "ask": "Мар'яно, будеш моєю дівчиною?", "answers": [{"v": "Так 🤍", "done": "Тепер у цієї казки найкращий кінець. І це тільки початок 🤍", "tg": "💍 ВІКОНЦЕ 11\n\nНа питання «Будеш моєю дівчиною?» Мар'яна відповіла: ТАК 🤍🎉"}, {"v": "Ні, не хочу", "done": "Дякую, що чесно. Саме за це я тебе й ціную.", "tg": "💔 ВІКОНЦЕ 11\n\nНа питання «Будеш моєю дівчиною?» Мар'яна відповіла: «Ні, не хочу»."}, {"v": "Скажи мені це, будь ласка, особисто", "done": "Домовились. Спитаю, дивлячись тобі в очі.", "tg": "🗣 ВІКОНЦЕ 11\n\nНа питання «Будеш моєю дівчиною?» Мар'яна відповіла: «Скажи мені це, будь ласка, особисто».\nГотуй момент при зустрічі 😉"}]}] },
   /* 12 сб */ { type: "story", title: "Що робить тебе щасливою", text: "Розкажи про речі, які завжди піднімають тобі настрій. Великі і зовсім дрібні: запах, пісня, місце, людина, смаколик.\n\nІ про одну, яка його псує. Щоб я знав, чого уникати 😄", placeholder: "Мені завжди стає краще, коли…", notify: "📖 Що робить Мар'яну щасливою (віконце 12):\n\n{v}" },
   /* 13 нд */ { type: "task", title: "Вечір турботи про себе", text: "Сьогодні неділя. Прошу тебе про одне: влаштуй собі вечір турботи. Маска, улюблений серіал, ковдра, щось смачне. Жодних справ і жодного почуття провини.\n\nТи заслуговуєш, щоб про тебе дбали. Сьогодні почни сама, а далі я допоможу.", button: "Влаштувала 🛁", done: "Пишаюся тобою. Так і треба.", notify: "🛁 Мар'яна влаштувала собі вечір турботи (віконце 13)" },
   /* 14 пн */ { type: "choice", title: "Наше наступне побачення", text: "Цього разу обираєш ти. Куди підемо?", fields: [{ id: "place", label: "Куди", options: ["Різдвяний ярмарок біля Оперного", "Каток", "Кав'ярня з настілками", "VR Dragon, реванш", "Прогулянка вечірнім Львовом", "Вирішуй ти"] }], button: "Обрати", done: "Домовились. Решту я організую.", notify: "📍 Наступне побачення: {place}" },
@@ -592,50 +602,95 @@ const RENDER = {
     $("sky").onclick = go; $("sky").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } };
   },
   proposal(body, d, n) {
-    const prev = S.done[n];
-    body.innerHTML = `<p class="letter tale">${esc(d.text)}</p><p class="sign">— ${ME}</p>
-      <p class="p" style="font-weight:600">${esc(d.task)}</p>
-      <div class="prop-line" id="pLine">${d.words.map((w, k) => `<span class="wait" data-k="${k}">${"_ ".repeat(w.length).trim()}${k === d.words.length - 1 ? " ?" : ""}</span>`).join("")}</div>
-      <div id="pGame"></div><div id="pFinal"></div>`;
-    const line = [...$("pLine").children];
-    const reveal = (first) => {
-      line.forEach((el, k) => { el.classList.remove("wait"); el.textContent = d.words[k] + (k === d.words.length - 1 ? "?" : ""); });
-      $("pGame").innerHTML = "";
-      $("pFinal").innerHTML = `<div class="prop-card"><svg class="heart" viewBox="-12 -12 24 22" aria-hidden="true"><path d="${HEART}" fill="#ff6f8a"/></svg>
-        <p class="lead">${esc(d.lead)}</p><p class="ask">${esc(d.ask)}</p>
-        <div class="chips">${d.answers.map((a, k) => `<button class="chip${k === 0 ? " yes" : ""}${S.done[n]?.v === a.v ? " sel" : ""}" type="button" data-k="${k}">${esc(a.v)}</button>`).join("")}</div>
-        <div id="pRes" style="width:100%;text-align:left"></div></div>`;
-      if (S.done[n]?.v) { const a = d.answers.find(x => x.v === S.done[n].v); if (a) $("pRes").innerHTML = `<div class="done-box"><b>${esc(a.done)}</b><span class="small">Відповідь у мене. Можна змінити.</span></div>`; }
-      if (first) { confetti(80); [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .15, .8, "sine", .06)); setTimeout(() => $("pFinal").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }), 120); }
-      $("pFinal").querySelectorAll(".chip").forEach(c => c.onclick = async () => {
-        ac(); const a = d.answers[+c.dataset.k];
-        $("pFinal").querySelectorAll(".chip").forEach(x => x.classList.toggle("sel", x === c));
-        S.done[n] = { v: a.v }; save();
-        if (+c.dataset.k === 0) { confetti(160); sWin(); } else sTap();
-        await sendAndShow($("pRes"), a.tg, a.done, { event: "answer", day: n });
-      });
+    const st = Object.assign({ stage: 0, pick: "", v: "" }, S.done[n] || {});
+    const N5 = d.stages.length;
+    const saveSt = () => { S.done[n] = Object.assign({}, st); save(); };
+    body.innerHTML = `<p class="p">${esc(d.intro)}</p><div class="tdots" id="tDots"></div><div id="tWrap" style="display:flex;flex-direction:column;gap:22px"></div>`;
+    const dots = () => { $("tDots").innerHTML = d.stages.map((x, k) => `<span class="${k < st.stage ? "on" : k === st.stage ? "cur" : ""}">${k + 1}</span>`).join("") + `<b>Глава ${Math.min(st.stage + 1, N5)} / ${N5}</b>`; };
+    const wrap = $("tWrap");
+    const nextBtn = (box, k, label) => {
+      if (k < st.stage) return;
+      const b = document.createElement("button"); b.className = "btn btn-main"; b.type = "button"; b.textContent = label; box.appendChild(b);
+      b.onclick = () => { b.remove(); st.stage = k + 1; saveSt(); dots(); sBell(); renderStage(k + 1, true); };
     };
-    if (prev) { reveal(false); return; }
-    let wi = 0;
-    const word = () => {
-      const w = d.words[wi]; let pos = 0;
-      const letters = w.split("").map(ch => ({ ch })).sort(() => Math.random() - .5);
-      $("pGame").innerHTML = `<p class="small" style="text-align:center">Слово ${wi + 1} з ${d.words.length}</p><div class="ana-word" id="aw">${w.split("").map(() => "<i></i>").join("")}</div><div class="ana-tiles" id="at" style="margin-top:12px">${letters.map((l, k) => `<button type="button" data-k="${k}">${l.ch}</button>`).join("")}</div>`;
-      const slots = [...$("pGame").querySelectorAll("#aw i")];
-      $("pGame").querySelectorAll("#at button").forEach(b => b.onclick = () => {
-        ac(); const l = letters[+b.dataset.k];
-        if (l.ch === w[pos]) {
-          slots[pos].textContent = l.ch; b.disabled = true; pos++; sTap();
-          if (pos === w.length) {
-            tone(1320, 0, .3, "sine", .08);
-            line[wi].classList.remove("wait"); line[wi].textContent = w + (wi === d.words.length - 1 ? "?" : ""); wi++;
-            if (wi < d.words.length) setTimeout(word, 550);
-            else { S.done[n] = { v: "" }; save(); notify(`🔤 ${HER} зібрала слова в казці і бачить питання (віконце 11). Чекай відповідь…`); setTimeout(() => reveal(true), 600); }
-          }
-        } else { sNo(); $("aw").classList.remove("shakey"); void $("aw").offsetWidth; $("aw").classList.add("shakey"); }
-      });
+    const renderStage = (k, scroll) => {
+      const x = d.stages[k];
+      const sec = document.createElement("section"); sec.className = "tstage";
+      sec.innerHTML = `<span class="tnum">Глава ${k + 1} / ${N5}</span><h3>${esc(x.title)}</h3>${x.text ? `<p class="letter tale">${esc(x.text)}</p>` : ""}<div class="tbox"></div><div class="tnext"></div>`;
+      wrap.appendChild(sec);
+      const box = sec.querySelector(".tbox"), nx = sec.querySelector(".tnext");
+      const done = k < st.stage;
+      if (x.kind === "scratch") {
+        box.innerHTML = `<p class="p" style="font-weight:600">${esc(x.hint)}</p><div class="scratch"><div class="prize"><b>${esc(x.prize)}</b><span>${esc(x.prizeSub)}</span></div><canvas></canvas></div>`;
+        const cv = box.querySelector("canvas");
+        if (done) { cv.remove(); nextBtn(nx, k, x.next); }
+        else requestAnimationFrame(() => frost(cv, () => { sWin(); confetti(50); nextBtn(nx, k, x.next); }));
+      }
+      if (x.kind === "pick") {
+        box.innerHTML = `<p class="p" style="font-weight:600">${esc(x.q)}</p><div class="chips">${x.options.map(o => `<button class="chip${st.pick === o ? " sel" : ""}" type="button" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div><div class="tr"></div>`;
+        const show = () => { box.querySelector(".tr").innerHTML = `<div class="done-box"><b>${esc(x.reply)}</b></div>`; };
+        if (st.pick) { show(); nextBtn(nx, k, x.next); }
+        box.querySelectorAll(".chip").forEach(c => c.onclick = () => {
+          ac(); box.querySelectorAll(".chip").forEach(y => y.classList.toggle("sel", y === c));
+          const first = !st.pick; st.pick = c.dataset.v; saveSt(); show(); sWin();
+          notify(fill(x.tg, { v: st.pick }));
+          if (first) nextBtn(nx, k, x.next);
+        });
+      }
+      if (x.kind === "video") {
+        box.innerHTML = `<video class="tvideo" src="${x.src}" poster="${x.poster}" controls playsinline preload="metadata"></video>`;
+        const v = box.querySelector("video"); let shown = false;
+        const go = () => { if (shown) return; shown = true; nextBtn(nx, k, x.next); };
+        if (done) go();
+        v.addEventListener("ended", () => { if (!st.vid) { st.vid = 1; saveSt(); notify(x.tg); } go(); });
+        v.addEventListener("error", go);
+      }
+      if (x.kind === "words") {
+        box.innerHTML = `<div class="prop-line">${x.words.map((w, i) => `<span class="${done ? "" : "wait"}">${done ? w : "_ ".repeat(w.length).trim()}${i === x.words.length - 1 ? (done ? "?" : " ?") : ""}</span>`).join("")}</div><div class="tg2"></div>`;
+        if (!done) {
+          const line = [...box.querySelectorAll(".prop-line span")], area = box.querySelector(".tg2"); let wi = 0;
+          const word = () => {
+            const w = x.words[wi]; let pos = 0;
+            const letters = w.split("").map(ch => ({ ch })).sort(() => Math.random() - .5);
+            area.innerHTML = `<p class="small" style="text-align:center">Слово ${wi + 1} з ${x.words.length}</p><div class="ana-word">${w.split("").map(() => "<i></i>").join("")}</div><div class="ana-tiles" style="margin-top:12px">${letters.map((l, q) => `<button type="button" data-k="${q}">${l.ch}</button>`).join("")}</div>`;
+            const slots = [...area.querySelectorAll(".ana-word i")], aw = area.querySelector(".ana-word");
+            area.querySelectorAll(".ana-tiles button").forEach(b => b.onclick = () => {
+              ac(); const l = letters[+b.dataset.k];
+              if (l.ch === w[pos]) {
+                slots[pos].textContent = l.ch; b.disabled = true; pos++; sTap();
+                if (pos === w.length) {
+                  tone(1320, 0, .3, "sine", .08);
+                  line[wi].classList.remove("wait"); line[wi].textContent = w + (wi === x.words.length - 1 ? "?" : ""); wi++;
+                  if (wi < x.words.length) setTimeout(word, 550);
+                  else { area.innerHTML = ""; st.stage = k + 1; saveSt(); dots(); notify(x.tg); setTimeout(() => renderStage(k + 1, true), 700); }
+                }
+              } else { sNo(); aw.classList.remove("shakey"); void aw.offsetWidth; aw.classList.add("shakey"); }
+            });
+          };
+          word();
+        }
+      }
+      if (x.kind === "ask") {
+        box.innerHTML = `<div class="prop-card"><svg class="heart" viewBox="-12 -12 24 22" aria-hidden="true"><path d="${HEART}" fill="#ff6f8a"/></svg>
+          <p class="lead">${esc(x.lead)}</p><p class="ask">${esc(x.ask)}</p>
+          <div class="chips">${x.answers.map((a, q) => `<button class="chip${q === 0 ? " yes" : ""}${st.v === a.v ? " sel" : ""}" type="button" data-k="${q}">${esc(a.v)}</button>`).join("")}</div>
+          <div class="pres" style="width:100%;text-align:left"></div></div><p class="sign">— ${ME}</p>`;
+        const res = box.querySelector(".pres");
+        if (st.v) { const a = x.answers.find(y => y.v === st.v); if (a) res.innerHTML = `<div class="done-box"><b>${esc(a.done)}</b><span class="small">Відповідь у мене. Можна змінити.</span></div>`; }
+        else if (scroll) { confetti(80); [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .15, .8, "sine", .06)); }
+        box.querySelectorAll(".prop-card .chip").forEach(c => c.onclick = async () => {
+          ac(); const a = x.answers[+c.dataset.k];
+          box.querySelectorAll(".prop-card .chip").forEach(y => y.classList.toggle("sel", y === c));
+          st.v = a.v; saveSt();
+          if (+c.dataset.k === 0) { confetti(160); sWin(); } else sTap();
+          await sendAndShow(res, a.tg, a.done, { event: "answer", day: n });
+        });
+      }
+      if (scroll) setTimeout(() => sec.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }), 80);
     };
-    word();
+    dots();
+    for (let k = 0; k <= Math.min(st.stage, N5 - 1); k++) renderStage(k, false);
+    if (st.stage > 0) setTimeout(() => wrap.lastElementChild.scrollIntoView({ block: "start" }), 120);
   },
   final(body, d, n) {
     const picks = DAYS.map((x, i) => [x, i + 1]).filter(([x, k]) => x.type === "choice" && S.done[k]).map(([x, k]) => `<div><span>${esc(x.title)}:</span> <b>${esc(Object.values(S.done[k]).join(", "))}</b></div>`).join("");
@@ -648,6 +703,29 @@ const RENDER = {
     });
   }
 };
+
+/* іній, який стирають пальцем */
+function frost(c, onDone) {
+  const g = c.getContext("2d"), wrap = c.parentElement, r = wrap.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+  c.width = r.width * dpr; c.height = r.height * dpr; g.scale(dpr, dpr);
+  const grd = g.createLinearGradient(0, 0, r.width, r.height); grd.addColorStop(0, "#e9f2fa"); grd.addColorStop(1, "#c9dcee");
+  g.fillStyle = grd; g.fillRect(0, 0, r.width, r.height);
+  for (let i = 0; i < 70; i++) { g.beginPath(); g.arc(Math.random() * r.width, Math.random() * r.height, 1 + Math.random() * 3, 0, 7); g.fillStyle = "rgba(255,255,255,.9)"; g.fill(); }
+  g.fillStyle = "#5a78a0"; g.font = "600 16px Onest, sans-serif"; g.textAlign = "center"; g.fillText("потри тут пальцем", r.width / 2, r.height / 2 + 6);
+  g.globalCompositeOperation = "destination-out";
+  let down = false, last = 0, fin = false;
+  const at = e => { const b = c.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  const sc = (x, y) => { g.beginPath(); g.arc(x, y, 22, 0, 7); g.fill(); if (Date.now() - last > 60) { tone(1200 + Math.random() * 400, 0, .04, "sine", .02); last = Date.now(); } };
+  const check = () => {
+    if (fin) return; const px = g.getImageData(0, 0, c.width, c.height).data; let cl = 0;
+    for (let i = 3; i < px.length; i += 64) if (px[i] === 0) cl++;
+    if (cl / (px.length / 64) > .5) { fin = true; c.style.transition = "opacity .5s"; c.style.opacity = 0; setTimeout(() => c.remove(), 500); onDone(); }
+  };
+  c.addEventListener("pointerdown", e => { down = true; c.setPointerCapture(e.pointerId); sc(...at(e)); });
+  c.addEventListener("pointermove", e => { if (down) sc(...at(e)); });
+  c.addEventListener("pointerup", () => { down = false; check(); });
+  c.addEventListener("pointercancel", () => { down = false; check(); });
+}
 
 /* ---------- міні-ігри ---------- */
 const HEART = "M0 4.2C-13 -3 -6 -12.6 0 -5.4 6 -12.6 13 -3 0 4.2Z";
